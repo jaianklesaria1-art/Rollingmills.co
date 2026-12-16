@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu · Rolling Mills Taphouse · Demo</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Big+Shoulders+Display:wght@700;800&family=Chakra+Petch:wght@500;600;700&family=Pirata+One&family=Rubik+Dirt&family=Rubik:wght@700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=201500">
+<style>
+.mark.small{font-size:clamp(64px,13vw,190px);margin-top:0}
+@media(min-width:900px){.mark.small{font-size:min(11vw,190px)}}
+.intro{text-align:center;font-weight:700;color:var(--deep);font-size:clamp(16px,1.6vw,20px);margin:14px auto 0;max-width:640px;line-height:1.45}
+
+/* tab switch */
+.tabs{position:sticky;top:10px;z-index:40;display:flex;justify-content:center;gap:8px;margin:34px auto 0;width:max-content;background:var(--paper);padding:6px;border-radius:99px;box-shadow:0 0 0 3px var(--ink)}
+.tabs button{border-radius:99px;padding:14px 26px;font-family:var(--display);font-size:clamp(22px,2.4vw,30px);text-transform:uppercase;line-height:1;color:var(--deep);display:flex;align-items:center;gap:10px}
+.tabs button small{font-family:var(--mono);font-size:12px;background:var(--pink);border-radius:99px;padding:3px 8px}
+.tabs button[aria-selected=true]{background:var(--red);color:var(--yellow)}
+.tabs button[aria-selected=true] small{background:var(--yellow);color:var(--deep)}
+.panel{margin-top:40px}
+.panel[hidden]{display:none}
+
+/* header */
+.ticker{background:var(--red)}.ticker span{color:#fff}.ticker i{color:var(--yellow)}
+.demo-flag{position:absolute;top:5px;bottom:auto;left:auto;right:12px;padding:4px 10px}
+@media(min-width:901px){.tabs{top:96px}.tabs button{padding:11px 22px;font-size:24px}}
+.secnav{display:flex;overflow-x:auto;scrollbar-width:none}.secnav::-webkit-scrollbar{display:none}.secnav a{flex:0 0 auto;white-space:nowrap;text-transform:uppercase}
+</style>
+<link rel="stylesheet" href="css/food-print.css?v=161206">
+<link rel="stylesheet" href="css/nav.css?v=201500">
+</head>
+<body class="food-on">
+<div class="demo-flag">DEMO · prices from the Dec menu</div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tick"></div></div>
+
+<div class="wrap">
+  <header class="nx nx-page">
+    <a class="nx-logo" href="index.html" aria-label="Rolling Mills, home"><img src="img/logo-white.png" alt="Rolling Mills"></a>
+    <span class="nx-status"><i aria-hidden="true"></i><b>Open daily</b><span>12 PM – 1:30 AM</span></span>
+    <nav class="nx-links" aria-label="Main">
+      <a href="index.html#about"><span class="nx-roll" data-alt="About"><span>About</span></span></a>
+      <a href="menu.html" aria-current="page"><span class="nx-roll" data-alt="Menu"><span>Menu</span></span></a>
+      <a href="journal.html"><span class="nx-roll" data-alt="Journal"><span>Journal</span></span></a>
+    </nav>
+    <a class="nx-book" href="book.html"><span class="nx-roll" data-alt="Book a table"><span>Book a table</span></span><i aria-hidden="true">→</i></a>
+  </header>
+
+  <h1 class="mark small" data-drop aria-label="The menu"><span>The </span><span>Menu</span></h1>
+  <p class="intro">Every beer is brewed by us in Kandivali. Every dish comes from our own kitchen. Tap a beer to see its can.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-beer" aria-controls="beer" aria-selected="true">Beer <small id="nb"></small></button>
+    <button role="tab" id="t-food" aria-controls="food" aria-selected="false">Food <small id="nf"></small></button>
+  </div>
+
+  <!-- BEER -->
+  <section class="panel" id="beer" role="tabpanel" aria-labelledby="t-beer">
+    <div class="zcover"><i class="ring" aria-hidden="true"></i><div class="zin"><h2>House beers</h2></div><img class="vl" src="img/logo-white.png" alt=""></div>
+    <div class="znavbg" aria-hidden="true"></div>
+    <nav class="secnav" id="beernav" aria-label="Beer styles"></nav>
+    <div id="bsecs"></div>
+    <div class="zback"><div class="zin"><img class="sk" src="img/menu/skull.webp" alt="" width="600" height="616" loading="lazy">
+      <div><h3>Can't pick one?</h3><p>Start with a small. It's 125 ml, so you can try a few. Prices in ₹. Government tax (VAT) is extra. 21+ only, bring ID.</p>
+      <a class="pill p-lime" href="book.html">Book a table</a></div></div></div>
+    <dialog class="candlg" id="canDlg" aria-labelledby="cdName">
+      <button class="cdx" type="button" id="cdClose" aria-label="Close">✕</button>
+      <canvas id="stageCan" aria-label="3D can of the selected beer. Drag to turn."></canvas>
+      <div class="cdi"><h2 id="cdName"></h2><p class="zbs" id="cdStyle"></p><p class="zd" id="cdTaste"></p><div class="zps" id="cdPrices"></div></div>
+    </dialog>
+  </section>
+
+  <!-- FOOD -->
+  <section class="panel" id="food" role="tabpanel" aria-labelledby="t-food" hidden>
+    <div class="zcover"><i class="ring" aria-hidden="true"></i><div class="zin"><h2>Food menu</h2></div><img class="vl" src="img/logo-white.png" alt=""></div>
+    <div class="znavbg" aria-hidden="true"></div>
+    <nav class="secnav" id="secnav" aria-label="Food sections"></nav>
+    <div id="fsecs"></div>
+    <div class="zback"><div class="zin"><img class="sk" src="img/menu/skull.webp" alt="" width="600" height="616" loading="lazy">
+      <div><h3>Hungry at home?</h3><p>Order the same kitchen for pickup or delivery. <span id="gst"></span></p>
+      <div class="zord"><a class="pill p-lime" href="https://rollingmills.dotpe.in" target="_blank" rel="noopener">Order direct ↗</a><a class="pill zom" href="https://www.zomato.com/mumbai/rolling-mills-taphouse-veera-desai-area/order" target="_blank" rel="noopener">Zomato ↗</a><a class="pill swg" href="https://www.swiggy.com/city/mumbai/rolling-mills-andheri-west-rest1496222" target="_blank" rel="noopener">Swiggy ↗</a></div>
+      <ul class="zkey mkr"><li><span class="mk"></span>Veg</li><li><span class="mk n"></span>Non-veg</li></ul>
+      <ul class="zkey" id="zkey" aria-label="Allergen key"></ul>
+      <p style="margin-bottom:0">Have an allergy? Please tell your server before you order.</p></div></div></div>
+  </section>
+
+  <div class="div" style="margin-top:80px"><i>✦</i></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="mk">Cheers!</div>
+    <div class="cols">
+      <div><h5>Visit</h5><p>Level 3, Fun Republic<br>Andheri West, Mumbai 400053<br>Open daily 12 PM – 1:30 AM</p></div>
+      <div><h5>Talk to us</h5><p><a href="tel:+917400488576">074004 88576</a><br><a href="mailto:hello@rollingmills.co">hello@rollingmills.co</a></p></div>
+      <div><h5>Order in</h5><p><a href="https://rollingmills.dotpe.in" target="_blank" rel="noopener">Order direct ↗</a><br><a href="https://www.zomato.com/mumbai/rolling-mills-taphouse-veera-desai-area/order" target="_blank" rel="noopener">Zomato ↗</a><br><a href="https://www.swiggy.com/city/mumbai/rolling-mills-andheri-west-rest1496222" target="_blank" rel="noopener">Swiggy ↗</a></p></div>
+    </div>
+    <p class="legal">© 2026 Rolling Mills Brewery LLP · Please drink responsibly · 21+ · Demo by Jai</p>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a href="book.html" style="background:var(--lime)">Book a table</a>
+  <a href="#" data-tab="beer" style="background:var(--ink);color:var(--paper)">Beer</a>
+  <a href="#" data-tab="food" style="background:var(--pink);color:var(--deep)">Food</a>
+</div>
+
+<script src="js/menu-data.js?v=201500"></script>
+<script src="js/dish-photos.js?v=201500"></script>
+<script src="js/common.js?v=201500"></script>
+<script src="js/nav.js?v=201500"></script>
+<script src="js/food-print.js?v=201500"></script>
+<script src="js/beer-print.js?v=161205"></script>
+<script src="js/can3d.js?v=201500"></script>
+<script>
+(function(){
+  const M = RM_MENU, $ = id => document.getElementById(id);
+  $("nb").textContent = M.beers.length;
+  $("nf").textContent = M.food.reduce((a, s) => a + s.items.length, 0);
+  $("gst").textContent = "Food prices: " + M.foodNote + ".";
+
+  /* ---- tabs ---- */
+  function showTab(t, push) {
+    ["beer", "food"].forEach(k => { $(k).hidden = k !== t; $("t-" + k).setAttribute("aria-selected", k === t); });
+    if (push) history.replaceState(null, "", "#" + t);
+  }
+  $("t-beer").onclick = () => showTab("beer", true);
+  $("t-food").onclick = () => showTab("food", true);
+  document.querySelectorAll("[data-tab]").forEach(a => a.onclick = e => { e.preventDefault(); showTab(a.dataset.tab, true); scrollTo({ top: document.querySelector(".tabs").offsetTop - 20, behavior: "smooth" }); });
+
+  /* ---- start from the link: #beer, #beer-IPAs, #food, #food-baos ---- */
+  const h = location.hash.slice(1);
+  if (h.startsWith("food")) { showTab("food"); if (h.length > 5) setTimeout(() => { const el = document.getElementById(h); if (el) el.scrollIntoView(); }, 50); }
+  else { showTab("beer"); if (h.startsWith("beer-")) setTimeout(() => { const el = document.getElementById(h); if (el) el.scrollIntoView(); }, 50); }
+  document.querySelectorAll(".div").forEach(d => d.style.setProperty("--rw", d.clientWidth + "px"));
+})();
+</script>
+</body>
+</html>

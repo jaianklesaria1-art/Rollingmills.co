@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book a table · Rolling Mills Taphouse · Demo</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Titan+One&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=201500">
+<link rel="stylesheet" href="css/liked-dark.css?v=201500">
+<link rel="stylesheet" href="css/ticket.css?v=201500">
+<link rel="stylesheet" href="css/book.css?v=161201">
+<link rel="stylesheet" href="css/tear-footer.css?v=201500">
+<link rel="stylesheet" href="css/nav.css?v=201500">
+</head>
+<body class="dk bkp">
+<div class="demo-flag">PREVIEW · booking opens WhatsApp</div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tick"></div></div>
+
+<div class="wrap">
+  <header class="nx nx-page">
+    <a class="nx-logo" href="index.html" aria-label="Rolling Mills, home"><img src="img/logo-white.png" alt="Rolling Mills"></a>
+    <span class="nx-status"><i aria-hidden="true"></i><b>Open daily</b><span>12 PM – 1:30 AM</span></span>
+    <nav class="nx-links" aria-label="Main">
+      <a href="index.html#about"><span class="nx-roll" data-alt="About"><span>About</span></span></a>
+      <a href="menu.html"><span class="nx-roll" data-alt="Menu"><span>Menu</span></span></a>
+      <a href="journal.html"><span class="nx-roll" data-alt="Journal"><span>Journal</span></span></a>
+    </nav>
+    <a class="nx-book" href="book.html" aria-current="page"><span class="nx-roll" data-alt="Book a table"><span>Book a table</span></span><i aria-hidden="true">→</i></a>
+  </header>
+
+  <div class="bk-top">
+    <div class="stk">
+      <div class="row"><b class="r1 pop" style="background:var(--lime);color:var(--deep)">Book</b></div>
+      <div class="row" style="margin-left:46px"><b class="r2 pop" style="background:var(--pink);color:var(--deep)">A table</b></div>
+    </div>
+    <p class="bk-lead" data-rista="Fill in your ticket and tear off the stub. Your request comes straight to us, and we confirm your table on the number you give.">Fill in your ticket and tear off the stub. Your request opens in WhatsApp. Press send, and we confirm your table on the number you give.</p>
+  </div>
+
+  <div class="bk-layout">
+    <form class="bk-form" id="bkForm" novalidate>
+      <div class="bk-err" id="bkErr" role="alert" tabindex="-1" hidden></div>
+
+      <fieldset class="bk-step">
+        <legend><span class="bk-no">01</span>Who's coming</legend>
+        <div class="bk-grid">
+          <label class="fld"><span>Your name</span><input name="name" autocomplete="name" placeholder="As we should call you" required></label>
+          <label class="fld"><span>Your age</span><input name="age" type="number" inputmode="numeric" min="1" max="120" placeholder="21+" required>
+            <small>We pour beer, so the person booking must be 21 or over. Bring ID.</small></label>
+          <label class="fld full"><span>Mobile number</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="98765 43210" required>
+            <small>We'll confirm your table on this number.</small></label>
+          <div class="fld full"><span id="gL">Table for how many?</span>
+            <div class="bk-count" role="group" aria-labelledby="gL">
+              <button type="button" data-g="-1" aria-label="One fewer">−</button>
+              <input name="guests" type="number" inputmode="numeric" min="1" max="30" value="2" aria-labelledby="gL">
+              <button type="button" data-g="1" aria-label="One more">+</button>
+              <span class="bk-pints" id="pints" aria-hidden="true"></span>
+            </div>
+          </div>
+          <p class="bk-big full" id="bigGroup" hidden><b>10 or more of you?</b> We can plan a set menu or keep an area for you. Just send the request and tell us below.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="bk-step">
+        <legend><span class="bk-no">02</span>When</legend>
+        <span class="bk-lbl" id="wL">Pick a day, then a time</span>
+        <div class="cal-wrap" id="when" tabindex="-1">
+          <div class="cal" role="group" aria-labelledby="wL">
+            <div class="cal-head">
+              <button type="button" class="cal-nav" data-m="-1" aria-label="Previous month">←</button>
+              <p class="cal-month" id="calMonth" aria-live="polite"></p>
+              <button type="button" class="cal-nav" data-m="1" aria-label="Next month">→</button>
+            </div>
+            <div class="cal-dow" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+          <div class="slots">
+            <p class="slots-day" id="slotsDay">Pick a day</p>
+            <div class="slots-list" id="slots" role="group" aria-label="Available times"></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="bk-step">
+        <legend><span class="bk-no">03</span>Make it yours</legend>
+        <span class="bk-lbl" id="sL">Where would you like to sit?</span>
+        <div class="chips" role="radiogroup" aria-labelledby="sL">
+          <label><input type="radio" name="seating" value="Anywhere" checked><span>Anywhere</span></label>
+          <label><input type="radio" name="seating" value="Bar counter"><span>Bar counter</span></label>
+          <label><input type="radio" name="seating" value="High table"><span>High table</span></label>
+          <label><input type="radio" name="seating" value="By the murals"><span>By the murals</span></label>
+        </div>
+        <span class="bk-lbl" id="oL">What's the occasion? <em>(optional)</em></span>
+        <div class="chips" role="radiogroup" aria-labelledby="oL">
+          <label><input type="radio" name="occasion" value="Just beers" checked><span>Just beers</span></label>
+          <label><input type="radio" name="occasion" value="Birthday"><span>Birthday</span></label>
+          <label><input type="radio" name="occasion" value="Date night"><span>Date night</span></label>
+          <label><input type="radio" name="occasion" value="Work drinks"><span>Work drinks</span></label>
+          <label><input type="radio" name="occasion" value="Bassworks night"><span>Bassworks night</span></label>
+        </div>
+        <label class="fld full"><span>Anything we should know? <em>(optional)</em></span>
+          <textarea name="notes" rows="2" placeholder="A high chair, a cake, someone's first craft beer…"></textarea></label>
+      </fieldset>
+
+      <div class="bk-submit">
+        <button class="ah-go bk-make" type="submit">Make my ticket</button>
+        <p data-rista="Next you'll get a ticket. Tear off the stub and your request comes straight to us.">Next you'll get a ticket. Tear off the stub and WhatsApp opens with your request filled in.</p>
+      </div>
+    </form>
+
+    <section class="bk-done" id="done" hidden tabindex="-1" aria-labelledby="doneH">
+      <h2 class="bk-done-h" id="doneH">Almost booked!</h2>
+      <p class="bk-done-sub" id="doneSub">Tear off the stub to send your request. Drag it, or tap it and press Enter.</p>
+      <div class="bk-ticket" id="ticket"></div>
+      <div class="bk-actions" id="preTear">
+        <button class="ah-go" type="button" id="tearBtn">Tear &amp; send</button>
+        <button class="bk-ghost" type="button" id="editBtn">Edit request</button>
+      </div>
+      <div class="bk-booked" id="booked" hidden>
+        <a class="bk-demo" id="waBtn" href="https://wa.me/917400488576" target="_blank" rel="noopener">Open WhatsApp and press send →</a>
+        <dl class="bk-rows" id="bookedRows"></dl>
+        <div class="bk-actions">
+          <button class="bk-ghost" type="button" id="icsBtn">Add to calendar</button>
+          <a class="bk-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Fun+Republic+Mall+Andheri+West+Mumbai" target="_blank" rel="noopener">Get directions</a>
+          <a class="bk-ghost" href="tel:+917400488576">Call us</a>
+          <a class="bk-ghost" href="index.html">Back home</a>
+        </div>
+      </div>
+    </section>
+
+    <aside class="bk-side">
+      <h2>How it works</h2>
+      <ol>
+        <li><b>Fill in your ticket.</b> Name, age, how many of you and when.</li>
+        <li><b>Tear off the stub.</b> <span data-rista="Your request comes straight to the taphouse.">WhatsApp opens with your request filled in. Press send.</span></li>
+        <li><b>We confirm.</b> The team confirms your table on the number you gave.</li>
+      </ol>
+      <div class="bk-hours"><b>Open daily</b>12 PM – 1:30 AM<br>Level 3, Fun Republic, Andheri West</div>
+      <p class="bk-note">Booking rules (time slots, how far ahead, deposits) are still to be confirmed by the taphouse.</p>
+    </aside>
+  </div>
+</div>
+
+<footer class="tpf" data-tpf aria-label="Site footer"></footer>
+
+<div class="mbar">
+  <a href="#bkForm" style="background:var(--lime)">Book a table</a>
+  <a href="index.html#loud" style="background:var(--ink);color:var(--paper)">Events</a>
+  <a href="menu.html" style="background:var(--pink);color:var(--deep)">Menu</a>
+</div>
+
+<script src="js/menu-data.js?v=201500"></script>
+<script src="js/tear-footer.js?v=201500"></script>
+<script src="js/common.js?v=201500"></script>
+<script src="js/nav.js?v=201500"></script>
+<script src="js/tear-ticket.min.js?v=201500"></script>
+<script src="js/book.js?v=161201"></script>
+</body>
+</html>

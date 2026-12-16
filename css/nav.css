@@ -1,0 +1,85 @@
+/* Shared header for every page. Home: sits on the video (#nx), then a floating copy.
+   All other pages: the same bar as a sticky dark pill (.nx-page). */
+.nx{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;margin-top:18px;border-radius:99px;background:rgba(14,10,10,.42);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 20px 50px -24px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08);color:#fff}
+.nx>*{animation:nxIn .7s cubic-bezier(.22,1,.36,1) both}
+.nx>*:nth-child(2){animation-delay:.06s}
+.nx>*:nth-child(3){animation-delay:.12s}
+.nx>*:nth-child(4){animation-delay:.18s}
+.nx>*:nth-child(5){animation-delay:.24s}
+@keyframes nxIn{from{opacity:0;transform:translateY(-10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.nx-logo{display:flex;align-items:center;padding-right:8px}
+.nx-logo img{height:30px;width:auto;transition:transform .5s cubic-bezier(.5,1.8,.4,1)}
+.nx-logo:hover img{transform:rotate(-5deg) scale(1.07)}
+.nx-status{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.08);font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.nx-status b{font-weight:700;color:var(--lime)}
+.nx-status span{opacity:.75}
+.nx-status i{position:relative;width:8px;height:8px;border-radius:50%;background:var(--lime);flex:none}
+.nx-status i::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--lime);animation:nxPing 2s cubic-bezier(.22,1,.36,1) infinite}
+.nx-status.closed b{color:var(--pink)}
+.nx-status.closed i{background:var(--pink)}
+.nx-status.closed i::after{display:none}
+@keyframes nxPing{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(2.8);opacity:0}}
+.nx-where{display:inline-flex;align-items:center;gap:8px;margin-left:auto;height:40px;padding:0 14px;border-radius:99px;font-weight:700;font-size:13px;white-space:nowrap;transition:background .25s}
+.nx-where svg{width:17px;height:17px;color:var(--red);flex:none;transition:transform .4s cubic-bezier(.5,1.8,.4,1)}
+.nx-where:hover{background:rgba(255,255,255,.08)}
+.nx-where:hover svg{transform:translateY(-3px)}
+.nx-roll{display:inline-grid;overflow:hidden;line-height:1.25}
+.nx-roll>span,.nx-roll::after{grid-area:1/1;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.nx-roll::after{content:attr(data-alt);transform:translateY(105%)}
+a:hover>.nx-roll>span,a:focus-visible>.nx-roll>span{transform:translateY(-105%)}
+a:hover>.nx-roll::after,a:focus-visible>.nx-roll::after{transform:none}
+.nx-where .nx-roll::after{color:var(--lime)}
+.nx-links{display:flex;gap:2px}
+.nx-links a{position:relative;height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:99px;font:800 13px var(--ui);text-transform:uppercase;letter-spacing:.03em;transition:background .25s,color .25s}
+.nx-links a:hover{background:#f1e8d8;color:#141010}
+.nx-book{--mx:0px;--my:0px;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 8px 0 22px;border-radius:99px;background:var(--lime);color:#141010;font:800 14px var(--ui);text-transform:uppercase;transform:translate(var(--mx),var(--my));transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .3s;box-shadow:0 0 0 0 rgba(212,240,106,0)}
+.nx-book:hover{box-shadow:0 0 0 6px rgba(212,240,106,.18),0 12px 30px -8px rgba(212,240,106,.55)}
+.nx-book i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#141010;color:var(--lime);font-style:normal;font-size:16px;transition:transform .4s cubic-bezier(.5,1.8,.4,1)}
+.nx-book:hover i{transform:rotate(-45deg)}
+.nx-float{position:fixed;z-index:70;top:12px;left:50%;width:min(1180px,calc(100% - 24px));margin:0;transform:translate(-50%,-140%);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .4s;background:rgba(14,10,10,.72)}
+.nx-float>*{animation:none}
+.nx-float.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.nx-float .nx-book{height:42px}
+.nx-float .nx-logo img{height:26px}
+@media(max-width:1100px){.nx-where .nx-roll>span{max-width:150px;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:900px){.nx{padding:6px 6px 6px 14px;gap:6px;margin-top:10px}.nx-where,.nx-links,.nx-float{display:none}.nx-status{height:34px;padding:0 10px;font-size:10px;margin-left:auto}.nx-logo img{height:24px}.nx-book{height:40px;padding:0 6px 0 14px;font-size:12px}.nx-book i{width:28px;height:28px}}
+@media(max-width:420px){.nx-status span{display:none}}
+@media (prefers-reduced-motion:reduce){.nx>*,.nx-status i::after{animation:none}.nx-roll>span,.nx-roll::after{transition:none}}
+.nx-book,.nx-links a{white-space:nowrap}
+.nx{padding:10px 10px 10px 22px;gap:12px}
+.nx-logo img{height:38px}
+.nx-status{height:48px;padding:0 18px;font-size:15px;gap:10px}
+.nx-status i{width:10px;height:10px}
+.nx-where{height:48px;padding:0 16px;font-size:17px;gap:10px}
+.nx-where svg{width:21px;height:21px}
+.nx-links a{height:48px;padding:0 20px;font-size:17px}
+.nx-book{height:58px;padding:0 9px 0 26px;font-size:17px}
+.nx-book i{width:40px;height:40px;font-size:19px}
+.nx-float .nx-book{height:50px}
+.nx-float .nx-logo img{height:32px}
+@media(max-width:1250px){.nx-where .nx-roll>span{max-width:190px;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:1100px){.nx-where{display:none}}
+@media(max-width:900px){.nx{padding:7px 7px 7px 16px;gap:8px}.nx-logo img{height:28px}.nx-status{height:40px;padding:0 12px;font-size:12px}.nx-book{height:48px;padding:0 7px 0 16px;font-size:14px}.nx-book i{width:34px;height:34px}}
+@media(max-width:420px){.nx-logo img{height:24px}.nx-book{font-size:13px}}
+.nx-logo,.nx-logo img,.nx-status,.nx-book{flex:none}
+#nx{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;margin-top:22px;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+#nx .nx-status{background:none;padding:0 12px}
+#nx .nx-status b{color:#fff}
+#nx .nx-status span{opacity:.9}
+#nx .nx-where svg{color:#fff}
+#nx .nx-logo img{filter:drop-shadow(0 1px 8px rgba(0,0,0,.4))}
+#nx .nx-book{height:50px;padding:0 7px 0 22px;font-size:15px;text-shadow:none}
+#nx .nx-book i{width:36px;height:36px;font-size:17px}
+#nx .nx-links a:hover{text-shadow:none}
+@media(max-width:700px){#nx{margin-top:16px}#nx .nx-book{display:none}#nx .nx-status{padding:0}}
+@media(max-width:1320px){.nx-where{display:none}}
+.nx .nx-links{margin-left:auto}
+.nx .nx-where{display:none}
+
+/* ---- every page except home ---- */
+.nx.nx-page{position:sticky;top:12px;z-index:70;max-width:1180px;margin:16px auto 34px;background:rgba(14,10,10,.9);font-family:var(--ui);text-align:left}
+.nx-page .nx-book{height:50px}.nx-page .nx-logo img{height:32px}
+.nx-links a[aria-current]{color:var(--lime)}.nx-links a[aria-current]:hover{color:#141010}
+.nx-page .nx-book[aria-current]{background:#f1e8d8}.nx-page .nx-book[aria-current] i{color:#f1e8d8}
+@media(max-width:900px){.nx.nx-page{position:relative;top:auto;margin:10px auto 22px;padding:12px 18px}}
+@media(max-width:700px){.nx-page .nx-book{display:none}.nx-page .nx-logo img{height:26px}}

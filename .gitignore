@@ -1,0 +1,12 @@
+# Old versions, experiments and local tools: kept on the computer, not part of the website
+*-before-*
+animations.html
+index-dark-v2.html
+index-fx-reference-try.html
+index-insta-on-food.html
+index-light-v1.html
+css/dark.css
+css/liked-dark-fx-reference-try.css
+css/liked-dark-insta-on-food.css
+tools-*
+.env*

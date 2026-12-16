@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rolling Mills Taphouse · Demo (Feastie style)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Titan+One&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=201500">
+<link rel="stylesheet" href="css/liked-dark.css?v=161202">
+<link rel="stylesheet" href="css/journal.css?v=201500">
+<link rel="stylesheet" href="css/tear-footer.css?v=201500">
+<link rel="stylesheet" href="css/nav.css?v=201500">
+</head>
+<body class="dk">
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tick"></div></div>
+
+<section class="fhero ahero" id="top">
+ <div class="ah-card">
+  <video id="heroVid" autoplay muted loop playsinline preload="metadata" poster="img/hero-video-poster.webp" aria-label="Rolling Mills film: a warehouse crew painting the Rolling Mills wall"></video>
+  <div class="fhero-shade" aria-hidden="true"></div>
+  <div class="wrap fhero-top">
+  <header class="hdr nx" id="nx">
+    <a class="nx-logo" href="index.html" aria-label="Rolling Mills, home"><img src="img/logo-white.png" alt="Rolling Mills"></a>
+    <span class="nx-status" id="nxStatus"><i aria-hidden="true"></i><b>Open daily</b><span>12 PM – 1:30 AM</span></span>
+    <a class="nx-where" href="#find">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+      <span class="nx-roll" data-alt="Get directions ↓"><span>Level 3, Fun Republic · Andheri West</span></span></a>
+    <nav class="nx-links" aria-label="Main">
+      <a href="#about"><span class="nx-roll" data-alt="About"><span>About</span></span></a>
+      <a href="menu.html"><span class="nx-roll" data-alt="Menu"><span>Menu</span></span></a>
+      <a href="journal.html"><span class="nx-roll" data-alt="Journal"><span>Journal</span></span></a>
+    </nav>
+    <a class="nx-book" href="book.html"><span class="nx-roll" data-alt="Book a table"><span>Book a table</span></span><i aria-hidden="true">→</i></a>
+  </header>
+  </div>
+  <div class="wrap fhero-in">
+    <div class="stkwrap">
+      <div class="stk">
+        <div class="row"><b class="r1 pop" style="background:var(--lime);color:var(--deep)">Beer</b><b class="r2 pop amp" id="ampHero" style="font-size:clamp(34px,5vw,64px)">&amp;</b></div>
+        <div class="row"><b class="r2 pop" style="background:var(--red);color:var(--yellow)">Bass</b></div>
+        <div class="row"><b class="r3 pop" style="background:var(--pink);color:var(--deep)">Taphouse</b></div>
+      </div>
+      <div class="sub">With DJs every weekend &amp; a full kitchen</div>
+      <div class="fhero-cta"><a class="pill p-lime" href="book.html">Book a table</a><a class="pill p-pink" href="menu.html">See the menu</a></div>
+    </div>
+    <div class="ah-side"><button class="sound" id="sound" aria-pressed="false"><i><b></b><b></b><b></b></i><span>Sound off</span></button><a class="ah-go" href="menu.html">See the menu</a></div>
+  </div>
+ </div>
+ <div class="ah-bento ab">
+  <a class="ab-c ab-cream" href="#loud"><span class="ab-t"><small>Next DJ night · Sat 19 Dec</small><b>Bassworks Saturdays</b></span><i aria-hidden="true">→</i></a>
+  <a class="ab-c ab-img" href="#about"><img src="img/graffiti-wall.webp" alt=""><span class="ab-t"><small>About us</small><b>The space</b></span><i aria-hidden="true">→</i></a>
+  <a class="ab-c ab-img" href="menu.html#food"><img src="img/food/sq-pizzas.webp" alt=""><span class="ab-t"><small>119 dishes</small><b>The kitchen</b></span><i aria-hidden="true">→</i></a>
+  <a class="ab-c ab-lime" href="menu.html#beer"><span class="ab-t"><small>Brewed in Kandivali</small><b>30 beers on tap</b></span><img class="ab-can" src="img/cans/kura-kura.webp" alt=""><i aria-hidden="true">→</i></a>
+ </div>
+</section>
+
+<div class="wrap">
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Rolling Mills Taphouse</h1>
+
+  <!-- ABOUT US (facts from the brewery's own timeline, see journal/) -->
+  <section id="about" class="abt">
+    <div class="abt-top">
+      <div class="abt-copy rise">
+        <div class="stk">
+          <div class="row"><b class="r1" style="background:var(--yellow);color:var(--deep)">About</b></div>
+          <div class="row" style="margin:-6px 0 0 46px"><b class="r2" style="background:var(--red);color:#fff">Us</b></div>
+        </div>
+        <h2 class="fx-h">An old copper mill that now makes beer</h2>
+        <p>Rolling Mills Brewery brews inside a 1962 copper rolling mill in Charkop, Kandivali West. We rebuilt it ourselves, down to walls made from the old furnace bricks.</p>
+        <p>The Taphouse in Andheri West is where that beer gets poured: graffiti on every wall, DJs at the weekend and a full kitchen.</p>
+        <a class="abt-go" href="journal-copper-mill-to-craft-brewery-mumbai.html">Read our story <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="abt-ph rise"><img src="img/about/brewhouse.webp" alt="Rows of steel tanks inside the Rolling Mills brewhouse" width="1632" height="726"><figcaption>Our brewhouse, Kandivali West</figcaption></figure>
+    </div>
+    <ol class="abt-line">
+      <li class="rise"><img src="img/about/mill.webp" alt="The dark interior of the old copper mill, photographed in 2009" loading="lazy"><div><b>1962</b><span>The copper mill goes up. It rolls copper until 2008.</span></div></li>
+      <li class="rise"><img src="img/about/bricks.webp" alt="A stack of old furnace bricks on site" loading="lazy"><div><b>2021</b><span>The rebuild starts. Old furnace bricks become new walls.</span></div></li>
+      <li class="rise"><img src="img/about/tanks.webp" alt="A forklift moving a wrapped tank into the brewery" loading="lazy"><div><b>2022</b><span>The tanks and brewhouse move in.</span></div></li>
+      <li class="rise"><img src="img/about/taphouse.webp" alt="Long tables in front of the taphouse graffiti wall" loading="lazy"><div><b>2026</b><span>The Taphouse opens at Fun Republic, Andheri West.</span></div></li>
+    </ol>
+  </section>
+
+  <div class="div"><i>✦</i></div>
+
+  <!-- SIP FRESH (Feastie "Eat good" layout, for beer) -->
+  <section id="sip" class="fx fx-flip">
+    <div class="fx-side"><div class="fx-stick">
+      <div class="stk pop">
+        <div class="row"><b class="r1" style="background:var(--lime);color:var(--deep)">Sip</b></div>
+        <div class="row" style="margin:-6px 0 0 46px"><b class="r2" style="background:var(--pink);color:var(--deep)">Fresh</b></div>
+      </div>
+      <h2 class="fx-h">Thirty beers, brewed by us</h2>
+      <p>Every beer is brewed at our own brewhouse in Kandivali and poured fresh from the tank, from crisp lagers to hazy IPAs and Belgian ales.</p>
+      <div class="fx-stats"><div><b>30</b><span>beers</span></div><div><b>6</b><span>styles</span></div><div><b>4</b><span>pour sizes</span></div></div></div>
+    </div>
+    <div class="fx-grid" id="beerCards"></div>
+    <a class="view-all fx-all" href="menu.html#beer"><span>View the full beer list</span>→</a>
+  </section>
+
+  <div class="div"><i>✦</i></div>
+
+  <!-- EAT GOOD (Feastie "Eat good" layout) -->
+  <section id="eat" class="fx fx-eat">
+    <div class="fx-side"><div class="fx-stick">
+      <div class="stk pop">
+        <div class="row"><b class="r1" style="background:var(--red);color:var(--yellow)">Eat</b></div>
+        <div class="row" style="margin:-6px 0 0 46px"><b class="r2" style="background:var(--sky);color:var(--deep)">Good</b></div>
+      </div>
+      <h2 class="fx-h">From our own kitchen</h2>
+      <p>Food built for beer: baos, tacos, wings, kebabs off the grill, thin-crust pizzas, Goan and local comforts, and house gelato to finish.</p>
+      <div class="fx-stats"><div><b>119</b><span>dishes</span></div><div><b>15</b><span>sections</span></div><div><b>1</b><span>kitchen</span></div></div></div>
+    </div>
+    <div class="fx-grid" id="foodCards"></div>
+    <a class="view-all fx-all" href="menu.html#food"><span>View the full food menu</span>→</a>
+  </section>
+
+  <div class="div"><i>✦</i></div>
+
+  <!-- LOUD NIGHTS (Feastie good-dogs panel) -->
+  <section id="loud" data-night>
+    <h2 class="h2 rise">Bassworks nights</h2>
+    <div class="loud rise">
+      <div>
+        <div class="stk">
+          <div class="row"><b class="r1" style="background:var(--pink);color:var(--deep)">Loud</b></div>
+          <div class="row" style="margin-left:40px"><b class="r2" style="background:var(--lime);color:var(--ink)">Nights</b></div>
+        </div>
+        <div class="count" id="count"></div>
+        <div class="eq" id="eq" hidden></div>
+        <button class="bpm-mute" id="play" aria-pressed="false" aria-label="Mute the 130 BPM beat"><i><b></b><b></b><b></b></i><span>130 BPM</span></button>
+      </div>
+    </div>
+    <div class="upc">
+      <h3 class="upc-h rise">Upcoming nights</h3>
+      <ol class="upc-list">
+        <li class="ev upc-row rise" data-img="img/g05.webp"><span class="upc-c upc-dt"><b>Sat 19 Dec</b>9 PM</span><span class="upc-c upc-g"><b>House &amp; disco</b>Free entry</span><span class="upc-c upc-ty upc-lime">DJ night</span><span class="upc-c upc-nm"><span class="upc-name">Bassworks Saturdays</span></span><a class="upc-c upc-btn" href="book.html">Book</a></li>
+        <li class="ev upc-row rise" data-img="img/long-tables.webp"><span class="upc-c upc-dt"><b>Sat 26 Dec</b>9 PM</span><span class="upc-c upc-g"><b>Techno</b>from ₹799</span><span class="upc-c upc-ty upc-lilac">Ticketed</span><span class="upc-c upc-nm"><span class="upc-name">Warehouse Session</span></span><a class="upc-c upc-btn" href="#">Tickets</a></li>
+        <li class="ev upc-row rise" data-img="img/g10.webp"><span class="upc-c upc-dt"><b>Thu 31 Dec</b>9 PM</span><span class="upc-c upc-g"><b>All night</b>from ₹1,999</span><span class="upc-c upc-ty upc-pink">Special</span><span class="upc-c upc-nm"><span class="upc-name">New Year's Eve // Bassworks</span></span><a class="upc-c upc-btn" href="#">Tickets</a></li>
+        <li class="ev upc-row rise" data-img="img/g18.webp"><span class="upc-c upc-dt"><b>Sat 2 Jan</b>9 PM</span><span class="upc-c upc-g"><b>House &amp; disco</b>Free entry</span><span class="upc-c upc-ty upc-lime">DJ night</span><span class="upc-c upc-nm"><span class="upc-name">Bassworks Saturdays</span></span><a class="upc-c upc-btn" href="book.html">Book</a></li>
+        <li class="ev upc-row rise" data-img="img/g04.webp"><span class="upc-c upc-dt"><b>Sat 9 Jan</b>9 PM</span><span class="upc-c upc-g"><b>House &amp; disco</b>Free entry</span><span class="upc-c upc-ty upc-lime">DJ night</span><span class="upc-c upc-nm"><span class="upc-name">Bassworks Saturdays</span></span><a class="upc-c upc-btn" href="book.html">Book</a></li>
+      </ol>
+      <p class="upc-note">Sample line-up: dates, times and prices to be confirmed by the taphouse.</p>
+      <a class="upc-all" href="#loud">See all events</a>
+    </div>
+  </section>
+
+  <!-- COME FIND US -->
+  <section id="find" class="fnd">
+    <h2 class="fnd-h rise">Come find us</h2>
+    <!-- B: map card -->
+    <div class="fnd-v">
+      <div class="fb">
+        <iframe title="Map: Fun Republic, Andheri West" src="https://www.google.com/maps?q=Fun+Republic+Mall,+Andheri+West,+Mumbai&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="fb-card">
+          <small>Rolling Mills Taphouse</small>
+          <b>Level 3,<br>Fun Republic</b>
+          <p>Off Veera Desai Rd, opp. Laxmi Industrial Estate, Andheri West, Mumbai 400053</p>
+          <p class="fb-open"><i></i>Open daily · 12 PM – 1:30 AM</p>
+          <div class="fb-btns"><a class="fp-btn dark" href="https://maps.app.goo.gl/XCfV71GqauUDd4uT6" target="_blank" rel="noopener">Open in Maps ↗</a><a class="fp-btn" href="tel:+917400488576">Call</a></div>
+        </div>
+      </div>
+      <form class="qb" action="book.html" method="get" aria-label="Quick book a table">
+          <span class="qb-l">Book a table</span>
+          <div class="qb-g"><button type="button" data-q="-1" aria-label="One fewer">−</button><input name="guests" type="number" min="1" max="30" value="2" aria-label="Guests"><button type="button" data-q="1" aria-label="One more">+</button></div>
+          <select name="date" class="qb-d" aria-label="Day"></select>
+          <select name="time" class="qb-t" aria-label="Time"></select>
+          <button class="qb-go" type="submit">Book a table →</button>
+        </form>
+    </div>
+
+  </section>
+
+  <!--JOURNAL-->
+  <section id="journal" class="hj">
+    <div class="hj-head"><h2 class="fnd-h rise">From the journal</h2><a class="hj-all" href="journal.html">All stories →</a></div>
+    <div class="jr-grid hj-grid">
+      <a class="jc" href="journal-copper-mill-to-craft-brewery-mumbai.html">
+      <span class="jc-img"><img src="img/story/fermenters.webp" alt="A forklift moving a wrapped fermentation tank into the brewery" loading="lazy"></span>
+      <span class="jc-meta"><span class="jc-tag">Story</span><span>11 October 2026 · 3 min read</span></span>
+      <span class="jc-t">How a 1962 Copper Mill Became a Mumbai Craft Brewery</span>
+      <span class="jc-d">Rolling Mills Brewery brews inside a 1962 copper rolling mill in Charkop, Kandivali West. How a homebrew kit and a three-year rebuild turned it into a brewery.</span>
+      <span class="jc-go">Read the story →</span>
+    </a>
+      <div class="jc jc-soon" aria-label="Coming soon: Craft beer in Mumbai: a guide to the city&#x27;s breweries and taprooms">
+      <span class="jc-meta"><span class="jc-tag">Guide</span><span>Coming soon</span></span>
+      <span class="jc-t">Craft beer in Mumbai: a guide to the city&#x27;s breweries and taprooms</span>
+    </div><div class="jc jc-soon" aria-label="Coming soon: Things to do at Fun Republic Mall, Andheri West">
+      <span class="jc-meta"><span class="jc-tag">Local</span><span>Coming soon</span></span>
+      <span class="jc-t">Things to do at Fun Republic Mall, Andheri West</span>
+    </div>
+    </div>
+  </section>
+  <!--/JOURNAL-->
+
+  <div class="div"><i>✦</i></div>
+
+  <!-- MOMENTS -->
+  <section id="moments" class="pw">
+    <div class="pw-head"><h2 class="fnd-h rise">Taphouse moments</h2><p>More on Instagram: <a href="https://www.instagram.com/rollingmillsbrewery/" target="_blank" rel="noopener">@rollingmillsbrewery</a></p></div>
+    <div class="pwall" id="pwall" role="group" aria-label="Photo gallery"></div>
+  </section>
+</div>
+
+<footer class="tpf" data-tpf aria-label="Site footer"></footer>
+
+<div class="mbar">
+  <a href="book.html" style="background:var(--lime)">Book a table</a>
+  <a href="#loud" style="background:var(--ink);color:var(--paper)">Events</a>
+  <a href="menu.html" style="background:var(--pink);color:var(--deep)">Menu</a>
+</div>
+
+<script src="js/menu-data.js?v=201500"></script>
+<script src="js/tear-footer.js?v=201500"></script>
+<script src="js/common.js?v=201500"></script>
+<script src="js/can3d.js?v=201500"></script>
+<script src="js/flowing.js?v=201500"></script>
+<script src="js/nav.js?v=201500"></script>
+<script src="js/find.js?v=201500"></script>
+<script src="js/photo-wall.js?v=201500"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, fine=matchMedia("(pointer:fine)").matches;
+
+/* 130 BPM countdown (boxes pulse in CSS) */
+const target=new Date("2026-12-19T21:00:00+05:30"),c=$("count");
+function tickC(){let s=Math.max(0,(target-new Date())/1000|0);const d=s/86400|0;s%=86400;const h=s/3600|0;s%=3600;const m=s/60|0;s%=60;
+  c.innerHTML=[[d,"days"],[h,"hrs"],[m,"min"],[s,"sec"]].map(([v,l])=>`<div>${String(v).padStart(2,"0")}<small>${l}</small></div>`).join("")}
+tickC();setInterval(tickC,1000);
+
+/* hero video: portrait file on phones, pause when off screen, sound toggle */
+const v=$("heroVid");
+v.src=matchMedia("(max-width:700px)").matches?"img/hero-intro-9x16.mp4":"img/hero-intro-16x9.mp4";
+if(reduce){v.removeAttribute("autoplay");}
+new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!reduce)v.play().catch(()=>{})}else v.pause()}).observe(v);
+$("sound").onclick=()=>{v.muted=!v.muted;if(!v.muted)v.play();const on=!v.muted;$("sound").classList.toggle("on",on);$("sound").setAttribute("aria-pressed",on);$("sound").lastElementChild.textContent=on?"Sound on":"Sound off";};
+
+/* "&" spin: each & sticker spins once when it comes into view */
+document.querySelectorAll(".stk .amp").forEach(a=>new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){setTimeout(()=>a.classList.add("spin"),300);o.disconnect()}},{threshold:.6}).observe(a));
+
+/* equaliser: idle bars; on tap a 130 BPM loop plays and the bars follow the real sound */
+const eq=$("eq"),N=24;eq.innerHTML=Array.from({length:N},(_,i)=>`<i style="--i:${i}"></i>`).join("");
+const bars=[...eq.children];let ac,an,timer,raf;
+const kick=t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.18);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(an);o.start(t);o.stop(t+.32)};
+const hat=t=>{const len=ac.sampleRate*.05,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type="highpass";f.frequency.value=7000;g.gain.value=.22;s.buffer=buf;s.connect(f).connect(g).connect(an);s.start(t)};
+const bass=t=>{const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type="sawtooth";o.frequency.value=55;f.type="lowpass";f.frequency.value=600;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(f).connect(g).connect(an);o.start(t);o.stop(t+.22)};
+let muted=false,inView=false;
+function stopBeat(){clearInterval(timer);timer=null;cancelAnimationFrame(raf);$("play").classList.remove("on")}
+function startBeat(){
+  if(timer||muted||document.hidden||!ac||ac.state!=="running")return;
+  if(!an){an=ac.createAnalyser();an.fftSize=64;an.connect(ac.destination)}
+  const beat=60/130;let next=ac.currentTime+.05;
+  timer=setInterval(()=>{while(next<ac.currentTime+.2){kick(next);hat(next+beat/2);bass(next+beat*.75);next+=beat}},50);
+  $("play").classList.add("on");
+}
+/* the beat starts on its own when the section is on screen and stops when it leaves.
+   Browsers only allow sound after the visitor's first tap, click or key press on the page, so the audio unlocks then. */
+const unlock=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume().then(()=>{if(inView)startBeat()});["pointerdown","keydown","touchend"].forEach(e=>removeEventListener(e,unlock,true))};
+["pointerdown","keydown","touchend"].forEach(e=>addEventListener(e,unlock,true));
+new IntersectionObserver(es=>{inView=es[0].isIntersecting;inView?startBeat():stopBeat()},{threshold:.35}).observe($("loud"));
+/* never keep playing in a background tab */
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopBeat();else if(inView)startBeat()});
+$("play").onclick=e=>{e.stopPropagation();muted=!muted;$("play").setAttribute("aria-pressed",String(muted));$("play").lastElementChild.textContent=muted?"Muted":"130 BPM";$("play").setAttribute("aria-label",muted?"Play the 130 BPM beat":"Mute the 130 BPM beat");if(muted)stopBeat();else{if(!ac)unlock();else{ac.resume();startBeat()}}};
+
+/* glitch: hover on desktop; on phones it plays once as each event scrolls in */
+if(!fine)document.querySelectorAll(".glitch").forEach(g=>new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){g.classList.add("on");setTimeout(()=>g.classList.remove("on"),320);o.disconnect()}},{threshold:1}).observe(g));
+
+/* day to night: the page goes black while Bassworks fills the middle of the screen */
+new IntersectionObserver(es=>document.body.classList.toggle("is-night",es[0].isIntersecting),{rootMargin:"-40% 0px -40% 0px"}).observe(document.querySelector("[data-night]"));
+
+
+/* Sip Fresh + Eat Good cards, built from the real menu data */
+(function(){
+const M=RM_MENU,r=n=>"₹"+n.toLocaleString("en-IN");
+const beers=["kura-kura","czech-pilsner","neipa","hefeweizen","belgian-tripel","mango-ale"].map(s=>M.beers.find(b=>b.slug===s));
+document.getElementById("beerCards").innerHTML=beers.map((b,i)=>{const L=RM_LOOK[b.cat];return `<a class="fx-card rise" href="menu.html#beer-${b.cat}" style="background:${L.bg}">
+  <div class="fx-chips"><span class="fx-chip light">${b.cat}</span></div>
+  <img class="fx-can" src="img/cans/${b.slug}.webp" alt="${b.name} can" loading="lazy">
+  <div class="fx-name"><h3>${b.name}</h3><div class="fx-tags"><span>${b.style}</span><span>${r(b.prices["250 ml"])} · 250 ml</span></div></div></a>`}).join("");
+const food=[["baos","baos","Bao buns with slaw","Baos"],["wings-and-crunch","wings","Wings in house glaze","Wings & Crunch"],["kebabs-and-grill","kebabs","Paneer tikka off the grill","Kebabs & Grill"],["burgers-and-sandwiches","burgers","Burger and fries","Burgers"],["skinny-crust-pizzas-and-flatbreads","pizzas","Thin-crust pizza","Pizzas"],["house-baked-focaccia-pull-aparts","pull-aparts","Cheese pull-apart","Pull-Aparts"],["rolls","rolls","Rolls with chutney","Rolls"],["asian-wok","wok","Noodles from the wok","Asian Wok"],["local-comforts","local","Curry","Local Comforts"],["house-gelatos-and-desserts","desserts","Dessert with berries","Desserts"]];
+document.getElementById("foodCards").innerHTML=food.map(([slug,img,alt,short],i)=>{const sec=M.food.find(s=>s.slug===slug);return `<a class="fx-card photo rise" href="menu.html#food-${slug}">
+  <img class="fx-ph" src="img/food/sq-${img}.webp" alt="${alt}" loading="lazy">
+  <div class="fx-chips">${i<4?'<span class="fx-chip">★ Featured</span>':''}<span class="fx-chip light">${sec.items.length} dishes</span></div>
+  <div class="fx-name"><h3>${short}</h3><div class="fx-tags"><span>from ${r(Math.min(...sec.items.map(x=>x.price)))}</span></div></div></a>`}).join("");
+document.querySelectorAll(".fx-card.rise").forEach(el=>new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){el.classList.add("in");o.disconnect()}},{threshold:.12}).observe(el));
+})();
+
+/* magnetic buttons (desktop only) */
+if(fine&&!reduce)document.querySelectorAll(".pill,.view-all,.ev a").forEach(m=>{
+  m.addEventListener("pointermove",e=>{const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
+  m.addEventListener("pointerleave",()=>m.style.transform="");
+});
+})();
+</script>
+</body>
+</html>

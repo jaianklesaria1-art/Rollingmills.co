@@ -61,4 +61,4 @@ Then the equipment arrived, piece by piece:
 
 ## From the mill to Fun Republic
 
-Today every Rolling Mills beer is brewed in that copper mill in Kandivali West and poured at the Rolling Mills Taphouse on Level 3 of Fun Republic, Andheri West. See [what's on tap right now](on-tap.html), read [the full timeline](story.html), or [book a table](book.html) and taste the result.
+Today every Rolling Mills beer is brewed in that copper mill in Kandivali West and poured at the Rolling Mills Taphouse on Level 3 of Fun Republic, Andheri West. See [what's on tap right now](menu.html#beer), read [the full timeline](index.html#about), or [book a table](book.html) and taste the result.

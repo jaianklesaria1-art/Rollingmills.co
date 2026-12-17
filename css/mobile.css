@@ -69,15 +69,24 @@ html.mm-open{overflow:hidden}
   .tpf .tpf-col{top:35%}
   .tpf .tpf-side.l{left:19%!important}.tpf .tpf-side.r{left:82%!important}
 }
-/* phones: the desktop row wraps once. Line 1 = date, music, type. Line 2 = name, book */
+/* phones: the desktop events section scaled down. Stickers left, countdown right, one line per event */
 @media(max-width:700px){
-  .upc-list{gap:22px}
-  .dk .upc-row{grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
-  .dk .upc-row .upc-c{grid-column:span 4;min-height:60px;padding:6px 8px;font-size:12px;line-height:1.2}
-  .dk .upc-row .upc-c b{font-size:13px}
-  .dk .upc-row .upc-ty{font-size:13px}
-  .dk .upc-row .upc-nm{grid-column:span 9;min-height:72px;font-size:clamp(19px,5.8vw,24px);padding:8px 14px}
-  .dk .upc-row .upc-btn{grid-column:span 3;min-height:72px;font-size:12px!important;padding:6px 4px}
+  #loud{padding-left:10px;padding-right:10px}
+  .dk .loud>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:10px;align-items:center}
+  .dk .loud>div:first-child>.stk{grid-column:1;grid-row:1}
+  .dk .loud .stk .row+.row{margin-left:12px!important}
+  .dk .loud .stk b{font-size:clamp(34px,10.6vw,60px)}
+  .dk .loud>div:first-child>.count{grid-column:2;grid-row:1;gap:4px}
+  .dk .loud .count div{font-size:clamp(23px,7vw,44px);padding:8px 2px;border-radius:11px}
+  .dk .loud>div:first-child>.bpm-mute{grid-column:2;grid-row:2;justify-self:end}
+  .upc-h{font-size:clamp(28px,9vw,60px);white-space:nowrap;margin-bottom:20px}
+  .upc-list{gap:6px;margin:0 -18px}
+  .dk .upc-row{grid-template-columns:16fr 18.6fr 17fr 32.4fr 16fr;gap:3px;--btnw:16.5%}
+  .dk .upc-row .upc-c{min-height:60px;padding:4px 2px;font-size:clamp(9.5px,2.6vw,14px);line-height:1.2}
+  .dk .upc-row .upc-c b{font-size:clamp(10px,2.8vw,15px);line-height:1.1}
+  .dk .upc-row .upc-ty{font-size:clamp(9.5px,2.65vw,15px)}
+  .dk .upc-row .upc-nm{min-height:60px;font-size:clamp(11px,3.35vw,23px);padding:4px}
+  .dk .upc-row .upc-btn{font-size:clamp(9.5px,2.65vw,15px)!important;padding:4px 1px}
 }
 @media(max-width:560px){
   .fx-chip,.fx-tags span{font-size:12px}
@@ -97,3 +106,11 @@ html.mm-open{overflow:hidden}
 /* the booking form needs the whole screen: no bar over the fields (the header still has the menu) */
 .no-bar .mbar{display:none}
 @media(prefers-reduced-motion:reduce){.mm-links a{animation:none}}
+/* tablets: stickers left, countdown right, like desktop */
+@media(min-width:701px) and (max-width:900px){
+  .dk .loud>div:first-child{display:grid;grid-template-columns:1fr 1.3fr;column-gap:30px;align-items:center}
+  .dk .loud>div:first-child>.stk{grid-column:1;grid-row:1}
+  .dk .loud>div:first-child>.count{grid-column:2;grid-row:1}
+  .dk .loud .count div{padding:12px 6px}
+  .dk .loud>div:first-child>.bpm-mute{grid-column:2;grid-row:2;justify-self:end}
+}

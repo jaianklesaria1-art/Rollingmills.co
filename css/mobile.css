@@ -42,11 +42,13 @@ html.mm-open{overflow:hidden}
   .dk .loud .count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
   .dk .loud .count div{min-width:0}
 
-  /* events: each night reads as one block */
-  .upc-list{gap:28px}
-  .dk .upc-row{gap:6px}
-  .upc-c{min-height:58px;padding:8px 14px}
-  .dk .upc-row .upc-nm{min-height:72px}
+  /* events: same pills, same order as desktop (date, music, type, name, book) in one row on tablets */
+  .upc-list{gap:10px}
+  .dk .upc-row{display:grid;grid-template-columns:112px 138px 106px minmax(0,1fr) 98px;gap:6px}
+  .dk .upc-row .upc-c{grid-column:auto;order:0;min-width:0;min-height:76px;padding:8px 10px;font-size:13px}
+  .dk .upc-row .upc-c b{font-size:14px}
+  .dk .upc-row .upc-nm{font-size:21px;min-height:76px}
+  .dk .upc-row .upc-ty,.dk .upc-row .upc-btn{font-size:14px}
   .upc-all{padding:10px 0 4px}
 
   /* footer */
@@ -66,6 +68,16 @@ html.mm-open{overflow:hidden}
   .tpf .tpf-col li:nth-child(n+3){display:list-item}
   .tpf .tpf-col{top:35%}
   .tpf .tpf-side.l{left:19%!important}.tpf .tpf-side.r{left:82%!important}
+}
+/* phones: the desktop row wraps once. Line 1 = date, music, type. Line 2 = name, book */
+@media(max-width:700px){
+  .upc-list{gap:22px}
+  .dk .upc-row{grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+  .dk .upc-row .upc-c{grid-column:span 4;min-height:60px;padding:6px 8px;font-size:12px;line-height:1.2}
+  .dk .upc-row .upc-c b{font-size:13px}
+  .dk .upc-row .upc-ty{font-size:13px}
+  .dk .upc-row .upc-nm{grid-column:span 9;min-height:72px;font-size:clamp(19px,5.8vw,24px);padding:8px 14px}
+  .dk .upc-row .upc-btn{grid-column:span 3;min-height:72px;font-size:12px!important;padding:6px 4px}
 }
 @media(max-width:560px){
   .fx-chip,.fx-tags span{font-size:12px}

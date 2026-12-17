@@ -69,24 +69,26 @@ html.mm-open{overflow:hidden}
   .tpf .tpf-col{top:35%}
   .tpf .tpf-side.l{left:19%!important}.tpf .tpf-side.r{left:82%!important}
 }
-/* phones: the desktop events section scaled down. Stickers left, countdown right, one line per event */
+/* phones: each night is a gig ticket. Coloured date stub on the left, details and button on the right */
+.upc-dt i{font-style:normal}
 @media(max-width:700px){
-  #loud{padding-left:10px;padding-right:10px}
-  .dk .loud>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:10px;align-items:center}
-  .dk .loud>div:first-child>.stk{grid-column:1;grid-row:1}
-  .dk .loud .stk .row+.row{margin-left:12px!important}
-  .dk .loud .stk b{font-size:clamp(34px,10.6vw,60px)}
-  .dk .loud>div:first-child>.count{grid-column:2;grid-row:1;gap:4px}
-  .dk .loud .count div{font-size:clamp(23px,7vw,44px);padding:8px 2px;border-radius:11px}
-  .dk .loud>div:first-child>.bpm-mute{grid-column:2;grid-row:2;justify-self:end}
-  .upc-h{font-size:clamp(28px,9vw,60px);white-space:nowrap;margin-bottom:20px}
-  .upc-list{gap:6px;margin:0 -18px}
-  .dk .upc-row{grid-template-columns:16fr 18.6fr 17fr 32.4fr 16fr;gap:3px;--btnw:16.5%}
-  .dk .upc-row .upc-c{min-height:60px;padding:4px 2px;font-size:clamp(9.5px,2.6vw,14px);line-height:1.2}
-  .dk .upc-row .upc-c b{font-size:clamp(10px,2.8vw,15px);line-height:1.1}
-  .dk .upc-row .upc-ty{font-size:clamp(9.5px,2.65vw,15px)}
-  .dk .upc-row .upc-nm{min-height:60px;font-size:clamp(11px,3.35vw,23px);padding:4px}
-  .dk .upc-row .upc-btn{font-size:clamp(9.5px,2.65vw,15px)!important;padding:4px 1px}
+  .upc-h{text-align:left;font-size:clamp(36px,10.8vw,60px);margin-bottom:20px}
+  .upc-list{gap:14px}
+  .dk .upc-row{grid-template-columns:clamp(88px,26.5vw,130px) max-content minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0;overflow:visible;border-radius:20px;rotate:-.8deg;filter:drop-shadow(0 6px 0 rgba(0,0,0,.4));color:#141010}
+  .dk .upc-row:nth-child(even){rotate:.8deg}
+  .upc-row::before{content:"";grid-column:2/-1;grid-row:1/-1;background:#f1e8d8;border-radius:20px}
+  .tk-lime{--tk:var(--lime)}.tk-lilac{--tk:#c9b8ff}.tk-pink{--tk:var(--pink)}
+  .dk .upc-row .upc-dt,.dk .upc-row .upc-g{display:contents}
+  .dk .upc-row .upc-ty{display:none}
+  .dk .upc-row .upc-dt b{grid-column:1;grid-row:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0;padding:16px 6px;background:var(--tk);border-radius:20px;border-right:3px dashed rgba(20,16,16,.33);font:800 14px/1.2 var(--ui);text-transform:uppercase}
+  .dk .upc-row .upc-day{font:400 60px/.95 var(--display)}
+  .dk .upc-row .upc-nm{grid-column:2/-1;grid-row:1;display:block;min-height:0;padding:16px 12px 0 16px;background:none;border-radius:0;text-align:left;font-size:clamp(20px,5.9vw,30px)}
+  .dk .upc-row:hover .upc-nm{background:none}
+  .dk .upc-row .upc-g b{grid-column:2;grid-row:2;margin:0;padding:9px 0 10px 16px;font:600 14px/1.2 var(--ui);text-transform:none}
+  .dk .upc-row .upc-time{grid-column:3;grid-row:2;justify-self:start;white-space:nowrap;padding:9px 0 10px 4px;font:600 14px/1.2 var(--ui)}
+  .upc-time::before{content:"\00b7\00a0"}
+  .dk .upc-row .upc-price{grid-column:2/-1;grid-row:3;justify-self:start;align-self:center;padding:0 0 14px 16px;font:800 15px/1.2 var(--ui)}
+  .dk .upc-row .upc-btn{grid-column:2/-1;grid-row:3;align-self:end;justify-self:end;min-height:44px;margin:0 14px 14px 0;padding:0 20px;font-size:14px!important;position:relative}
 }
 @media(max-width:560px){
   .fx-chip,.fx-tags span{font-size:12px}

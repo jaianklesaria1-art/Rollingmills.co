@@ -101,7 +101,7 @@ def shell(title, desc, canonical, body, schema, extra_head=""):
   <a href="menu.html" style="background:var(--pink);color:var(--deep)">Menu</a>
 </div>
 <script src="js/menu-data.js?v=J"></script>
-<script src="js/tear-footer.js?v=J"></script>
+<script src="js/tear-footer.js?v=m4"></script>
 <script src="js/common.js?v=J"></script>
 <script src="js/nav.js?v=J"></script>
 </body>

@@ -1,0 +1,87 @@
+/* Phones and small tablets, every page. Loaded last. Same look as desktop, rearranged for a thumb. */
+.nx-menu{display:none}
+dialog.mm{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100dvh;background:#100b0b;color:#f1e8d8;overflow:auto}
+dialog.mm[open]{display:flex;flex-direction:column}
+dialog.mm::backdrop{background:#100b0b}
+html.mm-open{overflow:hidden}
+.mm-top{display:flex;align-items:center;justify-content:space-between;padding:22px 20px 0 24px}
+.mm-top img{height:28px;width:auto;display:block}
+.mm-x{width:48px;height:48px;border:0;border-radius:50%;background:#f1e8d8;color:#141010;display:grid;place-items:center;cursor:pointer}
+.mm-x svg{width:22px;height:22px}
+.mm-links{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:18px 24px;font-size:min(17vw,9.6svh)}
+.mm-links a{font:400 1em/1 "Anton",Impact,sans-serif;text-transform:uppercase;padding:.06em .22em .1em;border-radius:.14em;border:.05em solid #fff;rotate:var(--r);margin-left:var(--m,0);margin-top:-.05em;color:var(--deep);animation:mmIn .35s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*45ms)}
+.mm-links a:nth-child(1){--r:-4deg;--i:0;background:var(--lime)}
+.mm-links a:nth-child(2){--r:3deg;--m:.7em;--i:1;background:var(--yellow)}
+.mm-links a:nth-child(3){--r:-3deg;--m:.15em;--i:2;background:var(--red);color:var(--yellow)}
+.mm-links a:nth-child(4){--r:2deg;--m:.95em;--i:3;background:var(--pink)}
+.mm-links a:nth-child(5){--r:-3deg;--m:.3em;--i:4;background:var(--sky)}
+.mm-links a:active{scale:.96}
+@keyframes mmIn{from{opacity:0;scale:1.35}to{opacity:1;scale:1}}
+.mm-foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 20px calc(20px + env(safe-area-inset-bottom));font:800 15px var(--ui);text-align:center}
+.mm-foot a{border-radius:99px;padding:17px 12px;border:1px solid #5a4a4a}
+.mm-foot a:first-child{grid-column:1/-1;background:var(--lime);color:#141010;border-color:var(--lime);font-size:17px}
+.mm a:focus-visible,.mm button:focus-visible,.nx-menu:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+
+@media(max-width:900px){
+  /* header: follows you down the page, with a menu button */
+  .nx-menu{display:grid;place-items:center;flex:none;width:46px;height:46px;border:0;border-radius:50%;background:#f1e8d8;color:#141010;cursor:pointer}
+  .nx-menu svg{width:22px;height:22px}
+  .nx.nx-float{display:flex;padding:6px 6px 6px 18px;top:8px;width:calc(100% - 20px);background:rgba(14,10,10,.9)}
+  .nx.nx-page{position:sticky;top:8px;padding:6px 6px 6px 18px}
+  body:has(.tabs) .nx.nx-page{position:relative;top:auto}
+  .nx-float .nx-status,.nx-page .nx-status{background:none;padding:0 4px}
+  .nx-status{margin-left:auto!important;font-size:13px}
+  .nx-book{order:2}.nx-menu{order:3}
+  section[id]{scroll-margin-top:72px}
+
+  /* journal cards stay inside the screen */
+  .jr-grid,.jr .jr-grid,.hj-grid{grid-template-columns:minmax(0,1fr)!important}
+  .jc{min-width:0}
+
+  /* countdown fills the row */
+  .dk .loud .count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+  .dk .loud .count div{min-width:0}
+
+  /* events: each night reads as one block */
+  .upc-list{gap:28px}
+  .dk .upc-row{gap:6px}
+  .upc-c{min-height:58px;padding:8px 14px}
+  .dk .upc-row .upc-nm{min-height:72px}
+  .upc-all{padding:10px 0 4px}
+
+  /* footer */
+  .tpf{min-height:900px}
+  .tpf-ib{width:44px;height:44px;margin:0}
+  .tpf .tpf-top{padding:0 5%;font-size:20px}
+  .tpf-row{gap:0}.tpf-row>span{display:none}
+  .tpf-mail{min-width:44px;min-height:44px;justify-content:center}
+  .tpf-knob{height:36px}
+  .tpf-col li a{padding:5px 0;font-size:15px}
+  .tpf-col ul{gap:0}
+  .tpf .tpf-side{padding:12px 4px;font-size:15px}
+  .tpf-handle{padding:6px 0}
+  .tpf-credit{font-size:11px}
+}
+@container (max-width:620px){
+  .tpf .tpf-col li:nth-child(n+3){display:list-item}
+  .tpf .tpf-col{top:35%}
+  .tpf .tpf-side.l{left:19%!important}.tpf .tpf-side.r{left:82%!important}
+}
+@media(max-width:560px){
+  .fx-chip,.fx-tags span{font-size:12px}
+  /* beer + food: the same two-up cards as desktop */
+  .fx-eat .fx-grid{grid-template-columns:1fr 1fr}
+  .fx .fx-card,.fx-eat .fx-card{aspect-ratio:4/5.6}
+  .fx .fx-name,.fx-eat .fx-name{left:6px;right:6px;bottom:6px;padding:10px 10px 11px;border-radius:14px 14px 24px 14px}
+  .fx-name h3{font-size:17px}
+  .fx-tags{gap:4px;margin-top:7px}
+  .fx-tags span:nth-child(n+2){display:inline}
+  .fx-tags span{padding:4px 8px}
+  .fx-chips{left:8px;top:8px;gap:4px}
+  .fx-eat .fx-chip{display:none}.fx-eat .fx-chip.light{display:inline}
+  #sip .fx-can{height:52%;top:5%}
+}
+@media(max-width:900px){.nx .nx-book,#nx .nx-book{display:none}.tpf .tpf-foot{flex-direction:column;gap:.2em}.tpf .tpf-credit{position:static;transform:none}.tpf .tpf-side{top:79%}.tpf .tpf-flank,.tpf .tpf-bub{display:none}.tpf .tpf-brand-top{justify-content:center}.dk .loud .count small,.jc-meta,.fb-card small{font-size:12px}}
+/* the booking form needs the whole screen: no bar over the fields (the header still has the menu) */
+.no-bar .mbar{display:none}
+@media(prefers-reduced-motion:reduce){.mm-links a{animation:none}}

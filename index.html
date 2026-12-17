@@ -14,14 +14,16 @@
 <link rel="stylesheet" href="css/journal.css?v=201500">
 <link rel="stylesheet" href="css/tear-footer.css?v=201500">
 <link rel="stylesheet" href="css/nav.css?v=201500">
+<link rel="stylesheet" href="css/hero.css?v=2">
+<link rel="stylesheet" href="css/mobile.css?v=6">
 </head>
 <body class="dk">
 
 <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tick"></div></div>
 
-<section class="fhero ahero" id="top">
+<section class="fhero ahero hero-min" id="top">
  <div class="ah-card">
-  <video id="heroVid" autoplay muted loop playsinline preload="metadata" poster="img/hero-video-poster.webp" aria-label="Rolling Mills film: a warehouse crew painting the Rolling Mills wall"></video>
+  <video id="heroVid" autoplay muted loop playsinline preload="metadata" poster="img/hero-crew-16x9.webp" aria-label="Rolling Mills film: a warehouse crew painting the Rolling Mills wall"></video>
   <div class="fhero-shade" aria-hidden="true"></div>
   <div class="wrap fhero-top">
   <header class="hdr nx" id="nx">
@@ -38,24 +40,13 @@
     <a class="nx-book" href="book.html"><span class="nx-roll" data-alt="Book a table"><span>Book a table</span></span><i aria-hidden="true">→</i></a>
   </header>
   </div>
-  <div class="wrap fhero-in">
-    <div class="stkwrap">
-      <div class="stk">
-        <div class="row"><b class="r1 pop" style="background:var(--lime);color:var(--deep)">Beer</b><b class="r2 pop amp" id="ampHero" style="font-size:clamp(34px,5vw,64px)">&amp;</b></div>
-        <div class="row"><b class="r2 pop" style="background:var(--red);color:var(--yellow)">Bass</b></div>
-        <div class="row"><b class="r3 pop" style="background:var(--pink);color:var(--deep)">Taphouse</b></div>
-      </div>
-      <div class="sub">With DJs every weekend &amp; a full kitchen</div>
-      <div class="fhero-cta"><a class="pill p-lime" href="book.html">Book a table</a><a class="pill p-pink" href="menu.html">See the menu</a></div>
-    </div>
-    <div class="ah-side"><button class="sound" id="sound" aria-pressed="false"><i><b></b><b></b><b></b></i><span>Sound off</span></button><a class="ah-go" href="menu.html">See the menu</a></div>
+  <button class="sound" id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="mx" d="m16 9.5 5 5m0-5-5 5"/><path class="wv" d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span>Sound off</span></button>
+  <div class="hs">
+    <a class="hs-beer" href="menu.html#beer">Beer</a>
+    <a class="hs-food" href="menu.html#food">Food</a>
+    <span class="hs-amp">&amp;</span>
+    <a class="hs-bass" href="#loud">Bass</a>
   </div>
- </div>
- <div class="ah-bento ab">
-  <a class="ab-c ab-cream" href="#loud"><span class="ab-t"><small>Next DJ night · Sat 19 Dec</small><b>Bassworks Saturdays</b></span><i aria-hidden="true">→</i></a>
-  <a class="ab-c ab-img" href="#about"><img src="img/graffiti-wall.webp" alt=""><span class="ab-t"><small>About us</small><b>The space</b></span><i aria-hidden="true">→</i></a>
-  <a class="ab-c ab-img" href="menu.html#food"><img src="img/food/sq-pizzas.webp" alt=""><span class="ab-t"><small>119 dishes</small><b>The kitchen</b></span><i aria-hidden="true">→</i></a>
-  <a class="ab-c ab-lime" href="menu.html#beer"><span class="ab-t"><small>Brewed in Kandivali</small><b>30 beers on tap</b></span><img class="ab-can" src="img/cans/kura-kura.webp" alt=""><i aria-hidden="true">→</i></a>
  </div>
 </section>
 
@@ -215,11 +206,12 @@
 </div>
 
 <script src="js/menu-data.js?v=201500"></script>
-<script src="js/tear-footer.js?v=201500"></script>
+<script src="js/tear-footer.js?v=m3"></script>
 <script src="js/common.js?v=201500"></script>
 <script src="js/can3d.js?v=201500"></script>
 <script src="js/flowing.js?v=201500"></script>
-<script src="js/nav.js?v=201500"></script>
+<script src="js/nav.js?v=m1"></script>
+<script src="js/hero-stickers.js?v=1"></script>
 <script src="js/find.js?v=201500"></script>
 <script src="js/photo-wall.js?v=201500"></script>
 <script>
@@ -235,7 +227,7 @@ tickC();setInterval(tickC,1000);
 
 /* hero video: portrait file on phones, pause when off screen, sound toggle */
 const v=$("heroVid");
-v.src=matchMedia("(max-width:700px)").matches?"img/hero-intro-9x16.mp4":"img/hero-intro-16x9.mp4";
+v.src=matchMedia("(max-width:700px)").matches?"img/hero-crew-9x16.mp4":"img/hero-crew-16x9.mp4";
 if(reduce){v.removeAttribute("autoplay");}
 new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!reduce)v.play().catch(()=>{})}else v.pause()}).observe(v);
 $("sound").onclick=()=>{v.muted=!v.muted;if(!v.muted)v.play();const on=!v.muted;$("sound").classList.toggle("on",on);$("sound").setAttribute("aria-pressed",on);$("sound").lastElementChild.textContent=on?"Sound on":"Sound off";};

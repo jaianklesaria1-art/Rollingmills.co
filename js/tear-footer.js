@@ -26,7 +26,7 @@
     const r = rng(seed), ph = [r() * 6.283, r() * 6.283, r() * 6.283], ys = [], rim = [], lag = [];
     for (let i = 0; i < RIDGE_N; i++) {
       const x = XS[i], d = Math.min(1, Math.abs(x - .5) * 2);
-      const base = .43 + .3 * Math.pow(d, 1.35);
+      const base = root.clientWidth < 900 ? .545 + .085 * Math.pow(d, 1.35) : .43 + .3 * Math.pow(d, 1.35); // phones: flatter rip, so the name fits on the paper
       const wander = (.022 * Math.sin(x * 7 + ph[0]) + .016 * Math.sin(x * 13 + ph[1]) + .01 * Math.sin(x * 29 + ph[2])) * (.45 + .55 * d);
       const spike = r() < .16 ? 2.3 : 1, jag = (r() - .5) * .022 * spike;
       ys.push(Math.min(.8, Math.max(ridgeFloor(x), base + wander + jag)));

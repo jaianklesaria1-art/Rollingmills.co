@@ -155,14 +155,6 @@
     </div>
   </div>
 
-  <form class="tpf-z tpf-news tpf-h" style="--i:3" novalidate>
-    <label for="${u}e">Gig nights and new beers, once a month</label>
-    <div class="tpf-pill" data-sent="false">
-      <input id="${u}e" type="email" placeholder="your@email" autocomplete="email">
-      <span class="tpf-sent" aria-live="polite"></span>
-      <button type="submit" class="tpf-knob" aria-label="Subscribe">${I.arrow}</button>
-    </div>
-  </form>
 
   <span class="tpf-z tpf-flank tpf-h" style="--i:4;left:24%">Level 3 · Fun Republic</span>
   <span class="tpf-z tpf-flank tpf-h" style="--i:4;left:76%" title="Local time, Mumbai"><span class="tpf-clock">IST --<i aria-hidden="true">:</i>--</span></span>
@@ -304,14 +296,6 @@
   $(".tpf-mail").addEventListener("click", () => {
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(C.phone).then(() => flash("number copied"), () => flash(C.phone));
     else flash(C.phone);
-  });
-  $(".tpf-news").addEventListener("submit", e => {
-    e.preventDefault();
-    const inp = $(".tpf-pill input"), v = inp.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return flash("check that email");
-    // demo only: nothing is sent anywhere yet
-    $(".tpf-pill").dataset.sent = "true"; inp.disabled = true; $(".tpf-knob").disabled = true;
-    $(".tpf-knob").innerHTML = I.check; $(".tpf-sent").innerHTML = I.check + " you're on the list (demo)";
   });
 
   // live clock

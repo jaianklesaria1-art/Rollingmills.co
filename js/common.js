@@ -17,7 +17,7 @@
   // ticker
   const tick = document.getElementById("tick");
   if (tick) {
-    const items = ["Next up: Bassworks Saturdays · Sat 19 Dec · 9 PM", "30 beers on tap", "Open daily 12 PM – 1:30 AM", "Level 3, Fun Republic"];
+    const items = ["Bassworks nights: line-up on Instagram", "30 beers on tap", "Open daily 12 PM – 1:30 AM", "Level 3, Fun Republic"];
     const half = items.map(t => `<span>${t}</span><span><i>✦</i></span>`).join("");
     tick.innerHTML = half + half + half + half;
   }

@@ -62,7 +62,6 @@ def shell(title, desc, canonical, body, schema, extra_head=""):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="{SITE}{canonical}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -79,7 +78,6 @@ def shell(title, desc, canonical, body, schema, extra_head=""):
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body class="dk jr">
-<div class="demo-flag">DEMO · journal</div>
 <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tick"></div></div>
 <div class="wrap">
   <header class="nx nx-page">
@@ -101,8 +99,8 @@ def shell(title, desc, canonical, body, schema, extra_head=""):
   <a href="menu.html" style="background:var(--pink);color:var(--deep)">Menu</a>
 </div>
 <script src="js/menu-data.js?v=J"></script>
-<script src="js/tear-footer.js?v=m4"></script>
-<script src="js/common.js?v=J"></script>
+<script src="js/tear-footer.js?v=live1"></script>
+<script src="js/common.js?v=live1"></script>
 <script src="js/nav.js?v=J"></script>
 </body>
 </html>

@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rolling Mills Taphouse · Demo (Feastie style)</title>
-<meta name="robots" content="noindex">
+<title>Rolling Mills Taphouse · Craft Brewery, Kitchen &amp; Bassworks Nights, Andheri West, Mumbai</title>
 <link rel="icon" href="img/logo-red.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +15,7 @@
 <link rel="stylesheet" href="css/nav.css?v=201500">
 <link rel="stylesheet" href="css/hero.css?v=4">
 <link rel="stylesheet" href="css/mobile.css?v=18">
-<link rel="stylesheet" href="css/events.css?v=3">
+<link rel="stylesheet" href="css/events.css?v=4">
 </head>
 <body class="dk">
 
@@ -122,20 +121,14 @@
           <div class="row"><b class="r1" style="background:var(--pink);color:var(--deep)">Loud</b></div>
           <div class="row" style="margin-left:40px"><b class="r2" style="background:var(--lime);color:var(--ink)">Nights</b></div>
         </div>
-        <div class="count" id="count"></div>
+        <div class="count" id="count" hidden></div>
         <div class="eq" id="eq" hidden></div>
         <button class="bpm-mute" id="play" aria-pressed="false" aria-label="Mute the 130 BPM beat"><i><b></b><b></b><b></b></i><span>130 BPM</span></button>
       </div>
     </div>
     <div class="upc">
       <h3 class="upc-h rise">Upcoming nights</h3>
-      <ol class="upc-list">
-        <li class="ev upc-row tk-lime rise" data-img="img/g05.webp"><span class="upc-c upc-dt"><b><i>Sat</i> <i class="upc-day">19</i> <i>Dec</i></b><span class="upc-time">9 PM</span></span><span class="upc-c upc-g"><b>House &amp; disco</b><span class="upc-price">Free entry</span></span><span class="upc-c upc-ty upc-lime">DJ night</span><span class="upc-c upc-nm"><span class="upc-name">Bassworks Saturdays</span></span><a class="upc-c upc-btn" href="https://www.district.in/dining/mumbai/rolling-mills-taphouse-veera-desai-area" target="_blank" rel="noopener">Book</a></li>
-        <li class="ev upc-row tk-lilac rise" data-img="img/long-tables.webp"><span class="upc-c upc-dt"><b><i>Sat</i> <i class="upc-day">26</i> <i>Dec</i></b><span class="upc-time">9 PM</span></span><span class="upc-c upc-g"><b>Techno</b><span class="upc-price">from ₹799</span></span><span class="upc-c upc-ty upc-lilac">Ticketed</span><span class="upc-c upc-nm"><span class="upc-name">Warehouse Session</span></span><a class="upc-c upc-btn" href="#">Tickets</a></li>
-        <li class="ev upc-row tk-pink rise" data-img="img/g10.webp"><span class="upc-c upc-dt"><b><i>Thu</i> <i class="upc-day">31</i> <i>Dec</i></b><span class="upc-time">9 PM</span></span><span class="upc-c upc-g"><b>All night</b><span class="upc-price">from ₹1,999</span></span><span class="upc-c upc-ty upc-pink">Special</span><span class="upc-c upc-nm"><span class="upc-name">New Year's Eve // Bassworks</span></span><a class="upc-c upc-btn" href="#">Tickets</a></li>
-        <li class="ev upc-row tk-lime rise" data-img="img/g18.webp"><span class="upc-c upc-dt"><b><i>Sat</i> <i class="upc-day">2</i> <i>Jan</i></b><span class="upc-time">9 PM</span></span><span class="upc-c upc-g"><b>House &amp; disco</b><span class="upc-price">Free entry</span></span><span class="upc-c upc-ty upc-lime">DJ night</span><span class="upc-c upc-nm"><span class="upc-name">Bassworks Saturdays</span></span><a class="upc-c upc-btn" href="https://www.district.in/dining/mumbai/rolling-mills-taphouse-veera-desai-area" target="_blank" rel="noopener">Book</a></li>
-        <li class="ev upc-row tk-lime rise" data-img="img/g04.webp"><span class="upc-c upc-dt"><b><i>Sat</i> <i class="upc-day">9</i> <i>Jan</i></b><span class="upc-time">9 PM</span></span><span class="upc-c upc-g"><b>House &amp; disco</b><span class="upc-price">Free entry</span></span><span class="upc-c upc-ty upc-lime">DJ night</span><span class="upc-c upc-nm"><span class="upc-name">Bassworks Saturdays</span></span><a class="upc-c upc-btn" href="https://www.district.in/dining/mumbai/rolling-mills-taphouse-veera-desai-area" target="_blank" rel="noopener">Book</a></li>
-      </ol>
+      <p class="upc-note rise">The line-up drops on Instagram first. <a href="https://www.instagram.com/rollingmillsbrewery/" target="_blank" rel="noopener">See what's on at @rollingmillsbrewery ↗</a></p>
     </div>
   </section>
 
@@ -203,8 +196,8 @@
 </div>
 
 <script src="js/menu-data.js?v=201500"></script>
-<script src="js/tear-footer.js?v=m4"></script>
-<script src="js/common.js?v=201500"></script>
+<script src="js/tear-footer.js?v=live1"></script>
+<script src="js/common.js?v=live1"></script>
 <script src="js/can3d.js?v=201500"></script>
 <script src="js/nav.js?v=m1"></script>
 <script src="js/hero-stickers.js?v=1"></script>
@@ -218,7 +211,7 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, fine=matchM
 const target=new Date("2026-12-19T21:00:00+05:30"),c=$("count");
 function tickC(){let s=Math.max(0,(target-new Date())/1000|0);const d=s/86400|0;s%=86400;const h=s/3600|0;s%=3600;const m=s/60|0;s%=60;
   c.innerHTML=[[d,"days"],[h,"hrs"],[m,"min"],[s,"sec"]].map(([v,l])=>`<div>${String(v).padStart(2,"0")}<small>${l}</small></div>`).join("")}
-tickC();setInterval(tickC,1000);
+if(c&&!c.hidden){tickC();setInterval(tickC,1000);}
 
 /* hero video: portrait file on phones, pause when off screen, sound toggle */
 const v=$("heroVid");

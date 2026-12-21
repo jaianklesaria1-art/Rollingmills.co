@@ -24,7 +24,7 @@
 
 <section class="fhero ahero hero-min" id="top">
  <div class="ah-card">
-  <video id="heroVid" autoplay muted loop playsinline preload="metadata" poster="img/hero-crew-16x9.webp" aria-label="Rolling Mills film: a warehouse crew painting the Rolling Mills wall"></video>
+  <video id="heroVid" autoplay muted loop playsinline preload="metadata" poster="img/hero-bass-16x9.webp" aria-label="Bassworks night at the Rolling Mills Taphouse: DJs, a red-lit crowd and the graffiti walls"></video>
   <div class="fhero-shade" aria-hidden="true"></div>
   <div class="wrap fhero-top">
   <header class="hdr nx" id="nx">
@@ -41,7 +41,7 @@
     <a class="nx-book" href="https://www.district.in/dining/mumbai/rolling-mills-taphouse-veera-desai-area" target="_blank" rel="noopener"><span class="nx-roll" data-alt="Book a table"><span>Book a table</span></span><i aria-hidden="true">→</i></a>
   </header>
   </div>
-  <button class="sound" id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="mx" d="m16 9.5 5 5m0-5-5 5"/><path class="wv" d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span>Sound off</span></button>
+  <button class="sound" id="sound" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="mx" d="m16 9.5 5 5m0-5-5 5"/><path class="wv" d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span>Sound off</span></button>
   <div class="hs">
     <a class="hs-beer" href="menu.html#beer">Beer</a>
     <a class="hs-food" href="menu.html#food">Food</a>
@@ -222,7 +222,7 @@ tickC();setInterval(tickC,1000);
 
 /* hero video: portrait file on phones, pause when off screen, sound toggle */
 const v=$("heroVid");
-v.src=matchMedia("(max-width:700px)").matches?"img/hero-crew-9x16.mp4":"img/hero-crew-16x9.mp4";
+v.src=matchMedia("(max-width:700px)").matches?"img/hero-bass-9x16.mp4":"img/hero-bass-16x9.mp4";
 if(reduce){v.removeAttribute("autoplay");}
 new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!reduce)v.play().catch(()=>{})}else v.pause()}).observe(v);
 $("sound").onclick=()=>{v.muted=!v.muted;if(!v.muted)v.play();const on=!v.muted;$("sound").classList.toggle("on",on);$("sound").setAttribute("aria-pressed",on);$("sound").lastElementChild.textContent=on?"Sound on":"Sound off";};

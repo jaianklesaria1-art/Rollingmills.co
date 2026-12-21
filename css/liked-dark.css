@@ -518,3 +518,4 @@ a.qb-go{display:inline-flex;align-items:center;text-decoration:none}
 .qb-wa{display:inline-flex;align-items:center;height:54px;padding:0 22px;border-radius:99px;background:#fff;color:#141010;font:700 15px var(--ui);text-decoration:none;transition:background .2s,color .2s}
 .qb-wa:hover{background:#141010;color:#fff}
 @media (max-width:700px){.qb-wa,a.qb-go{width:100%;justify-content:center}a.qb-go{order:1}.qb-wa{order:2}}
+.sound[hidden]{display:none!important}

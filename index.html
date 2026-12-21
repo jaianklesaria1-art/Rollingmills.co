@@ -73,7 +73,7 @@
       <li class="rise"><img src="img/about/mill.webp" alt="The dark interior of the old copper mill, photographed in 2009" loading="lazy"><div><b>1962</b><span>The copper mill goes up. It rolls copper until 2008.</span></div></li>
       <li class="rise"><img src="img/about/bricks.webp" alt="A stack of old furnace bricks on site" loading="lazy"><div><b>2021</b><span>The rebuild starts. Old furnace bricks become new walls.</span></div></li>
       <li class="rise"><img src="img/about/tanks.webp" alt="A forklift moving a wrapped tank into the brewery" loading="lazy"><div><b>2022</b><span>The tanks and brewhouse move in.</span></div></li>
-      <li class="rise"><img src="img/about/taphouse.webp" alt="Long tables in front of the taphouse graffiti wall" loading="lazy"><div><b>2026</b><span>The Taphouse opens at Fun Republic, Andheri West.</span></div></li>
+      <li class="rise"><img src="img/about/rm-taphouse.webp" alt="The graffiti bar wall and high tables at the Rolling Mills Taphouse" loading="lazy"><div><b>2026</b><span>The Taphouse opens at Fun Republic, Andheri West.</span></div></li>
     </ol>
   </section>
 
@@ -208,7 +208,7 @@
 <script src="js/can3d.js?v=201500"></script>
 <script src="js/nav.js?v=m1"></script>
 <script src="js/hero-stickers.js?v=1"></script>
-<script src="js/photo-wall.js?v=201500"></script>
+<script src="js/photo-wall.js?v=rm1"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -269,7 +269,7 @@ document.getElementById("beerCards").innerHTML=beers.map((b,i)=>{const L=RM_LOOK
   <div class="fx-chips"><span class="fx-chip light">${b.cat}</span></div>
   <img class="fx-can" src="img/cans/${b.slug}.webp" alt="${b.name} can" loading="lazy">
   <div class="fx-name"><h3>${b.name}</h3><div class="fx-tags"><span>${b.style}</span><span>${r(b.prices["250 ml"])} · 250 ml</span></div></div></a>`}).join("");
-const food=[["baos","baos","Bao buns with slaw","Baos"],["wings-and-crunch","wings","Wings in house glaze","Wings & Crunch"],["kebabs-and-grill","kebabs","Paneer tikka off the grill","Kebabs & Grill"],["burgers-and-sandwiches","burgers","Burger and fries","Burgers"],["skinny-crust-pizzas-and-flatbreads","pizzas","Thin-crust pizza","Pizzas"],["house-baked-focaccia-pull-aparts","pull-aparts","Cheese pull-apart","Pull-Aparts"],["rolls","rolls","Rolls with chutney","Rolls"],["asian-wok","wok","Noodles from the wok","Asian Wok"],["local-comforts","local","Curry","Local Comforts"],["house-gelatos-and-desserts","desserts","Dessert with berries","Desserts"]];
+const food=[["baos","rm-baos","Bao buns with house sauce","Baos"],["wings-and-crunch","rm-wings","Glazed wings with a burger and a pint","Wings & Crunch"],["kebabs-and-grill","kebabs","Paneer tikka off the grill","Kebabs & Grill"],["burgers-and-sandwiches","rm-burgers","A stack of crispy chicken burgers","Burgers"],["skinny-crust-pizzas-and-flatbreads","rm-pizzas","Pepperoni pizza on a table spread","Pizzas"],["house-baked-focaccia-pull-aparts","rm-pull-aparts","Cheese pulling from a focaccia pull-apart","Pull-Aparts"],["rolls","rolls","Rolls with chutney","Rolls"],["asian-wok","rm-wok","Noodles lifted with chopsticks","Asian Wok"],["local-comforts","local","Curry","Local Comforts"],["house-gelatos-and-desserts","desserts","Dessert with berries","Desserts"]];
 document.getElementById("foodCards").innerHTML=food.map(([slug,img,alt,short],i)=>{const sec=M.food.find(s=>s.slug===slug);return `<a class="fx-card photo rise" href="menu.html#food-${slug}">
   <img class="fx-ph" src="img/food/sq-${img}.webp" alt="${alt}" loading="lazy">
   <div class="fx-chips">${i<4?'<span class="fx-chip">★ Featured</span>':''}<span class="fx-chip light">${sec.items.length} dishes</span></div>

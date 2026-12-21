@@ -24,7 +24,7 @@
 
 <section class="fhero ahero hero-min" id="top">
  <div class="ah-card">
-  <video id="heroVid" autoplay muted loop playsinline preload="metadata" poster="img/hero-bass-16x9.webp" aria-label="Bassworks night at the Rolling Mills Taphouse: DJs, a red-lit crowd and the graffiti walls"></video>
+  <video id="heroVid" autoplay muted loop playsinline preload="metadata" poster="img/hero-bfb-tri.webp" aria-label="Rolling Mills in three parts: beer being poured, food from the kitchen and Bassworks nights"></video>
   <div class="fhero-shade" aria-hidden="true"></div>
   <div class="wrap fhero-top">
   <header class="hdr nx" id="nx">
@@ -222,7 +222,7 @@ tickC();setInterval(tickC,1000);
 
 /* hero video: portrait file on phones, pause when off screen, sound toggle */
 const v=$("heroVid");
-v.src=matchMedia("(max-width:700px)").matches?"img/hero-bass-9x16.mp4":"img/hero-bass-16x9.mp4";
+v.src=matchMedia("(max-width:700px)").matches?"img/hero-bfb-9x16.mp4":"img/hero-bfb-tri.mp4";
 if(reduce){v.removeAttribute("autoplay");}
 new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!reduce)v.play().catch(()=>{})}else v.pause()}).observe(v);
 $("sound").onclick=()=>{v.muted=!v.muted;if(!v.muted)v.play();const on=!v.muted;$("sound").classList.toggle("on",on);$("sound").setAttribute("aria-pressed",on);$("sound").lastElementChild.textContent=on?"Sound on":"Sound off";};

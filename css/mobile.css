@@ -99,3 +99,11 @@ html.mm-open{overflow:hidden}
   .fx .fx-tags span{font-size:11px;padding:3px 8px}
   #sip .fx-can{height:60%;top:6%}
 }
+/* 2026-12-21 phones: pill labels (style, price, dish count) centred exactly and kept on one line */
+@media(max-width:560px){
+  .fx .fx-tags span{display:inline-flex;align-items:center;justify-content:center;
+    line-height:1;min-height:24px;padding:0 10px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .fx .fx-tags{flex-wrap:wrap;gap:5px}
+  .fx .fx-chip.light{display:inline-flex;align-items:center;justify-content:center;line-height:1;min-height:26px;padding:0 11px}
+  .fx-eat .fx-chip:not(.light){display:none}
+}

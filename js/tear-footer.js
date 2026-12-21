@@ -167,13 +167,13 @@
   <span class="tpf-z tpf-flank tpf-h" style="--i:4;left:24%">Level 3 · Fun Republic</span>
   <span class="tpf-z tpf-flank tpf-h" style="--i:4;left:76%" title="Local time, Mumbai"><span class="tpf-clock">IST --<i aria-hidden="true">:</i>--</span></span>
 
-  <a class="tpf-z tpf-status tpf-h" style="--i:5" href="book.html"><i class="tpf-live${isOpen ? "" : " off"}" aria-hidden="true"></i><span>${isOpen ? "Open now · till 1:30 AM" : "Opens at 12 PM · book ahead"}</span></a>
+  <a class="tpf-z tpf-status tpf-h" style="--i:5" href="https://www.district.in/dining/mumbai/rolling-mills-taphouse-veera-desai-area" target="_blank" rel="noopener"><i class="tpf-live${isOpen ? "" : " off"}" aria-hidden="true"></i><span>${isOpen ? "Open now · till 1:30 AM" : "Opens at 12 PM · book ahead"}</span></a>
   <span class="tpf-z tpf-badge" aria-hidden="true"><span class="tpf-h" style="--i:6;display:block;width:100%;height:100%">${seal()}</span></span>
 
   <nav class="tpf-z tpf-col tpf-h l" style="--i:6" aria-label="Visit">
     <h3>visit ${I.squiggle}</h3>
     <ul><li><a href="menu.html">Menu</a></li><li><a href="index.html#loud">What's on</a></li><li><a href="index.html#about">About us</a></li><li><a href="journal.html">Journal</a></li></ul>
-    <a class="tpf-big" href="book.html">book.</a>
+    <a class="tpf-big" href="https://www.district.in/dining/mumbai/rolling-mills-taphouse-veera-desai-area" target="_blank" rel="noopener">book.</a>
   </nav>
   <nav class="tpf-z tpf-col tpf-h r" style="--i:7" aria-label="Talk to us">
     <h3>talk to us ${I.squiggle}</h3>

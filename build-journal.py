@@ -90,13 +90,13 @@ def shell(title, desc, canonical, body, schema, extra_head=""):
       <a href="menu.html"><span class="nx-roll" data-alt="Menu"><span>Menu</span></span></a>
       <a href="journal.html" aria-current="page"><span class="nx-roll" data-alt="Journal"><span>Journal</span></span></a>
     </nav>
-    <a class="nx-book" href="book.html"><span class="nx-roll" data-alt="Book a table"><span>Book a table</span></span><i aria-hidden="true">→</i></a>
+    <a class="nx-book" href="https://www.district.in/dining/mumbai/rolling-mills-taphouse-veera-desai-area" target="_blank" rel="noopener"><span class="nx-roll" data-alt="Book a table"><span>Book a table</span></span><i aria-hidden="true">→</i></a>
   </header>
 {body}
 </div>
 <footer class="tpf" data-tpf aria-label="Site footer"></footer>
 <div class="mbar">
-  <a href="book.html" style="background:var(--lime)">Book a table</a>
+  <a href="https://www.district.in/dining/mumbai/rolling-mills-taphouse-veera-desai-area" target="_blank" rel="noopener" style="background:var(--lime)">Book a table</a>
   <a href="index.html#loud" style="background:var(--ink);color:var(--paper)">Events</a>
   <a href="menu.html" style="background:var(--pink);color:var(--deep)">Menu</a>
 </div>
@@ -146,7 +146,7 @@ for m in posts:
 {md(m['body'])}
 {faq_html}
         <div class="ja-cta"><b>Taste the result</b><p>Every beer from that copper mill is poured fresh at the taphouse on Level 3, Fun Republic.</p>
-          <div><a class="pill p-lime" href="book.html">Book a table</a><a class="pill p-pink" href="menu.html">See the menu</a></div></div>
+          <div><a class="pill p-lime" href="https://www.district.in/dining/mumbai/rolling-mills-taphouse-veera-desai-area" target="_blank" rel="noopener">Book a table</a><a class="pill p-pink" href="menu.html">See the menu</a></div></div>
       </div>
     </div>
   </article>"""

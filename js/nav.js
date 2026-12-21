@@ -25,7 +25,7 @@
   mm.innerHTML = `<div class="mm-top"><a href="index.html" aria-label="Rolling Mills, home"><img src="img/logo-white.png" alt=""></a>
     <button type="button" class="mm-x" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <nav class="mm-links" aria-label="Main"><a href="menu.html#beer">Beer</a><a href="menu.html#food">Food</a><a href="${at("#loud")}">Events</a><a href="${at("#about")}">About</a><a href="journal.html">Journal</a></nav>
-    <div class="mm-foot"><a href="book.html">Book a table</a><a href="tel:+917400488576">Call us</a><a href="https://maps.app.goo.gl/XCfV71GqauUDd4uT6" target="_blank" rel="noopener">Directions</a></div>`;
+    <div class="mm-foot"><a href="https://www.district.in/dining/mumbai/rolling-mills-taphouse-veera-desai-area" target="_blank" rel="noopener">Book a table</a><a href="tel:+917400488576">Call us</a><a href="https://maps.app.goo.gl/XCfV71GqauUDd4uT6" target="_blank" rel="noopener">Directions</a></div>`;
   document.body.appendChild(mm);
   document.addEventListener("click", e => {
     if (e.target.closest(".nx-menu")) { mm.showModal(); document.documentElement.classList.add("mm-open"); }

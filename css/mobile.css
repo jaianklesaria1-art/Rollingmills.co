@@ -86,3 +86,16 @@ html.mm-open{overflow:hidden}
   .dk .loud .count div{padding:12px 6px}
   .dk .loud>div:first-child>.bpm-mute{grid-column:2;grid-row:2;justify-self:end}
 }
+/* 2026-12-21 phones: no white name box. The name sits on a dark fade over the photo/can,
+   and every card has its own dark colour so it never looks empty while the photo loads. */
+@media(max-width:560px){
+  .fx .fx-card{background:#221815}
+  .fx .fx-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;z-index:1;pointer-events:none;
+    background:linear-gradient(to top,rgba(10,6,5,.9) 0%,rgba(10,6,5,.55) 42%,rgba(10,6,5,0) 100%)}
+  #sip .fx-card::after{height:50%;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.4) 50%,rgba(0,0,0,0) 100%)}
+  .fx .fx-name,.fx-eat .fx-name{background:none;color:#fff;left:0;right:0;bottom:0;padding:0 12px 16px;border-radius:0}
+  .fx .fx-name h3{font-size:16px;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+  .fx .fx-tags{margin-top:6px}
+  .fx .fx-tags span{font-size:11px;padding:3px 8px}
+  #sip .fx-can{height:60%;top:6%}
+}

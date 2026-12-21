@@ -75,7 +75,7 @@ def shell(title, desc, canonical, body, schema, extra_head=""):
 <link rel="stylesheet" href="css/journal.css?v=J">
 <link rel="stylesheet" href="css/tear-footer.css?v=J">
 <link rel="stylesheet" href="css/nav.css?v=J">
-<link rel="stylesheet" href="css/mobile.css?v=J">
+<link rel="stylesheet" href="css/mobile.css?v=16J">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body class="dk jr">

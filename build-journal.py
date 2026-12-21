@@ -61,6 +61,7 @@ def shell(title, desc, canonical, body, schema, extra_head=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
+<script src="js/age-gate.js?v=1"></script>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{SITE}{canonical}">
 <meta property="og:title" content="{esc(title)}">

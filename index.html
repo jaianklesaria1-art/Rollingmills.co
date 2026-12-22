@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="css/nav.css?v=201500">
 <link rel="stylesheet" href="css/hero.css?v=8">
 <link rel="stylesheet" href="css/mobile.css?v=18">
-<link rel="stylesheet" href="css/events.css?v=5">
+<link rel="stylesheet" href="css/events.css?v=6">
 </head>
 <body class="dk has-hero">
 
@@ -222,7 +222,7 @@ if(heroEl&&"IntersectionObserver" in window){new IntersectionObserver(([e])=>doc
 
 /* hero video: portrait file on phones, pause when off screen, sound toggle */
 const v=$("heroVid");
-v.src=matchMedia("(max-width:700px)").matches?"img/hero-bfb-9x16.mp4":"img/hero-bfb-tri.mp4";
+v.src=matchMedia("(max-width:700px)").matches?"img/hero-bfb-9x16.mp4?v=2":"img/hero-bfb-tri.mp4";
 if(reduce){v.removeAttribute("autoplay");}
 new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!reduce)v.play().catch(()=>{})}else v.pause()}).observe(v);
 $("sound").onclick=()=>{v.muted=!v.muted;if(!v.muted)v.play();const on=!v.muted;$("sound").classList.toggle("on",on);$("sound").setAttribute("aria-pressed",on);$("sound").lastElementChild.textContent=on?"Sound on":"Sound off";};

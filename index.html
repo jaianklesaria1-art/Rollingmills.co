@@ -14,11 +14,11 @@
 <link rel="stylesheet" href="css/journal.css?v=201500">
 <link rel="stylesheet" href="css/tear-footer.css?v=201500">
 <link rel="stylesheet" href="css/nav.css?v=201500">
-<link rel="stylesheet" href="css/hero.css?v=5">
+<link rel="stylesheet" href="css/hero.css?v=6">
 <link rel="stylesheet" href="css/mobile.css?v=18">
 <link rel="stylesheet" href="css/events.css?v=4">
 </head>
-<body class="dk">
+<body class="dk has-hero">
 
 <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tick"></div></div>
 
@@ -192,7 +192,7 @@
 <div class="mbar">
   <a href="https://www.district.in/dining/mumbai/rolling-mills-taphouse-veera-desai-area" target="_blank" rel="noopener" style="background:var(--lime)">Book a table</a>
   <a href="#loud" style="background:var(--ink);color:var(--paper)">Events</a>
-  <a href="menu.html" style="background:var(--pink);color:var(--deep)">Menu</a>
+  <a href="menu.html" style="background:var(--red);color:#fff">Menu</a>
 </div>
 
 <script src="js/menu-data.js?v=201500"></script>
@@ -216,6 +216,10 @@ if(!nextEv){const l=document.querySelector(".upc-list");if(l)l.remove();}else if
 function tickC(){let s=Math.max(0,(target-new Date())/1000|0);const d=s/86400|0;s%=86400;const h=s/3600|0;s%=3600;const m=s/60|0;s%=60;
   c.innerHTML=[[d,"days"],[h,"hrs"],[m,"min"],[s,"sec"]].map(([v,l])=>`<div>${String(v).padStart(2,"0")}<small>${l}</small></div>`).join("")}
 if(target&&c&&!c.hidden){tickC();setInterval(tickC,1000);}
+
+/* phones: Beer/Food/Bass sit at the bottom of the hero; the Book/Events/Menu bar slides in once the hero is scrolled past */
+const heroEl=document.getElementById("top");
+if(heroEl&&"IntersectionObserver" in window){new IntersectionObserver(([e])=>document.body.classList.toggle("past-hero",!e.isIntersecting),{threshold:0.12}).observe(heroEl);}else document.body.classList.add("past-hero");
 
 /* hero video: portrait file on phones, pause when off screen, sound toggle */
 const v=$("heroVid");

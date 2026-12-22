@@ -22,3 +22,14 @@
 /* 2026-12-22: stickers made small and moved off the Bass panel so the video shows */
 .hs{right:auto;left:clamp(18px,2.4vw,38px);bottom:clamp(18px,2.4vw,34px);font-size:clamp(24px,min(2.5vw,5svh),40px)}
 @media(max-width:900px){.hs{bottom:auto;top:clamp(84px,13svh,120px);left:16px;font-size:clamp(20px,6vw,28px)}}
+/* 2026-12-22 phones: Beer / Food / Bass become the bottom row of the hero (in place of the button bar);
+   the 3-button bar appears only after the hero */
+@media(max-width:820px){
+  .hs{top:auto;left:50%;right:auto;bottom:16px;translate:-50% 0;width:max-content;height:auto;display:flex;align-items:center;gap:.28em;font-size:clamp(26px,8.4vw,36px)}
+  .hs>*{position:relative;left:auto;right:auto;top:auto;bottom:auto}
+  .hs>.hs-amp{font-size:.62em;left:auto;bottom:auto}
+  .has-hero .mbar{transform:translateY(160%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .has-hero.past-hero .mbar{transform:none}
+}
+@media(max-width:820px) and (prefers-reduced-motion:reduce){.has-hero .mbar{transition:none}}
+@media(max-width:900px){.has-hero .hero-min{padding-bottom:10px}.has-hero .hero-min .ah-card{height:calc(100svh - 34px - 18px)}}

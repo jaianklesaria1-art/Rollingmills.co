@@ -52,5 +52,5 @@
   .dk .upc-row:not(:first-child) .upc-price{font-size:15px;padding-bottom:26px}
 }
 /* live: line-up note replaces the sample event list */
-.upc-note{text-align:center;font-size:clamp(16px,2vw,20px);line-height:1.5;color:var(--tx,#f3ead8);max-width:40ch;margin:0 auto}
+.upc-note{text-align:center;font-size:clamp(16px,2vw,20px);line-height:1.5;color:var(--tx,#f3ead8);max-width:40ch;margin:clamp(28px,4vw,48px) auto 0}
 .upc-note a{color:var(--lime,#c6f24e);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}

@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="css/journal.css?v=201500">
 <link rel="stylesheet" href="css/tear-footer.css?v=201500">
 <link rel="stylesheet" href="css/nav.css?v=201500">
-<link rel="stylesheet" href="css/hero.css?v=4">
+<link rel="stylesheet" href="css/hero.css?v=5">
 <link rel="stylesheet" href="css/mobile.css?v=18">
 <link rel="stylesheet" href="css/events.css?v=4">
 </head>
@@ -129,7 +129,12 @@
     </div>
     <div class="upc">
       <h3 class="upc-h rise">Upcoming nights</h3>
-      <p class="upc-note rise">The line-up drops on Instagram first. <a href="https://www.instagram.com/rollingmillsbrewery/" target="_blank" rel="noopener">See what's on at @rollingmillsbrewery ↗</a></p>
+      <ol class="upc-list">
+        <li class="ev upc-row tk-lime rise" data-start="2026-12-24T22:00:00+05:30" data-end="2026-12-25T01:30:00+05:30" data-img="img/g05.webp"><span class="upc-c upc-dt"><b><i>Thu</i> <i class="upc-day">24</i> <i>Dec</i></b><span class="upc-time">10 PM</span></span><span class="upc-c upc-g"><b>Christmas Eve</b><span class="upc-price">from ₹500</span></span><span class="upc-c upc-ty upc-lime">Ticketed</span><span class="upc-c upc-nm"><span class="upc-name">DIRTY SANTA: Good Music. Bad Behaviour</span></span><a class="upc-c upc-btn" href="https://www.district.in/events/dirty-santa-good-music-bad-behaviour-christmas-eve-dec24-2026-buy-tickets" target="_blank" rel="noopener">Tickets</a></li>
+        <li class="ev upc-row tk-pink rise" data-start="2026-12-25T21:00:00+05:30" data-end="2026-12-26T01:30:00+05:30" data-img="img/g10.webp"><span class="upc-c upc-dt"><b><i>Fri</i> <i class="upc-day">25</i> <i>Dec</i></b><span class="upc-time">9 PM</span></span><span class="upc-c upc-g"><b>Industrial techno</b><span class="upc-price">from ₹999</span></span><span class="upc-c upc-ty upc-pink">Ticketed</span><span class="upc-c upc-nm"><span class="upc-name">sLick! presents Afem Syko B2B Noise Mafia</span></span><a class="upc-c upc-btn" href="https://www.district.in/events/slick-presents-afem-syko-b2b-noise-mafia-dec25-2026-buy-tickets" target="_blank" rel="noopener">Tickets</a></li>
+        <li class="ev upc-row tk-lilac rise" data-start="2026-12-27T21:00:00+05:30" data-end="2026-12-28T01:30:00+05:30" data-img="img/long-tables.webp"><span class="upc-c upc-dt"><b><i>Sun</i> <i class="upc-day">27</i> <i>Dec</i></b><span class="upc-time">9 PM</span></span><span class="upc-c upc-g"><b>Techno</b><span class="upc-price">from ₹1,499</span></span><span class="upc-c upc-ty upc-lilac">Ticketed</span><span class="upc-c upc-nm"><span class="upc-name">Nexum ft. Dax J</span></span><a class="upc-c upc-btn" href="https://www.district.in/events/nexum-ft-dax-j-dec27-2026-buy-tickets" target="_blank" rel="noopener">Tickets</a></li>
+      </ol>
+      <p class="upc-note rise">Tickets on District. More nights are announced on Instagram first: <a href="https://www.instagram.com/rollingmillsbrewery/" target="_blank" rel="noopener">@rollingmillsbrewery ↗</a></p>
     </div>
   </section>
 
@@ -209,10 +214,14 @@ const $=id=>document.getElementById(id);
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, fine=matchMedia("(pointer:fine)").matches;
 
 /* 130 BPM countdown (boxes pulse in CSS) */
-const target=new Date("2026-12-19T21:00:00+05:30"),c=$("count");
+/* hide nights that have ended; countdown to the next one */
+const now=Date.now();document.querySelectorAll(".upc-row[data-end]").forEach(r=>{if(new Date(r.dataset.end)<now)r.remove();});
+const nextEv=document.querySelector(".upc-row[data-start]");
+const target=nextEv?new Date(nextEv.dataset.start):null,c=$("count");
+if(!nextEv){const l=document.querySelector(".upc-list");if(l)l.remove();}else if(c)c.hidden=false;
 function tickC(){let s=Math.max(0,(target-new Date())/1000|0);const d=s/86400|0;s%=86400;const h=s/3600|0;s%=3600;const m=s/60|0;s%=60;
   c.innerHTML=[[d,"days"],[h,"hrs"],[m,"min"],[s,"sec"]].map(([v,l])=>`<div>${String(v).padStart(2,"0")}<small>${l}</small></div>`).join("")}
-if(c&&!c.hidden){tickC();setInterval(tickC,1000);}
+if(target&&c&&!c.hidden){tickC();setInterval(tickC,1000);}
 
 /* hero video: portrait file on phones, pause when off screen, sound toggle */
 const v=$("heroVid");

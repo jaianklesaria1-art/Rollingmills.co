@@ -33,3 +33,14 @@
 }
 @media(max-width:820px) and (prefers-reduced-motion:reduce){.has-hero .mbar{transition:none}}
 @media(max-width:900px){.has-hero .hero-min{padding-bottom:10px}.has-hero .hero-min .ah-card{height:calc(100svh - 34px - 18px)}}
+/* 2026-12-22 About trimmed on phones: smaller title, short copy, shorter photo */
+@media(max-width:820px){
+  .abt{margin-top:28px}
+  .abt-top{gap:18px}
+  .abt .stk b{font-size:34px}
+  .abt .fx-h{font-size:clamp(26px,7.4vw,32px);line-height:1.05;margin-top:10px}
+  .abt-copy p{font-size:16px;line-height:1.5;margin-top:10px}
+  .abt-go{margin-top:16px;padding:13px 22px;font-size:15px}
+  .abt-ph{height:200px;border-radius:20px}
+  .abt-ph figcaption{font-size:12px;padding:7px 12px;left:10px;bottom:10px}
+}

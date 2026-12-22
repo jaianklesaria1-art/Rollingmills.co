@@ -44,3 +44,5 @@
   .abt-ph{height:200px;border-radius:20px}
   .abt-ph figcaption{font-size:12px;padding:7px 12px;left:10px;bottom:10px}
 }
+/* 2026-12-22 Taphouse moments: no Instagram badge on every photo on phones (tapping a photo still opens Instagram) */
+@media(hover:none),(pointer:coarse){.pwall .pw-ig{display:none}}

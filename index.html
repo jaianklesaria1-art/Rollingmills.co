@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rolling Mills Taphouse · Craft Brewery, Kitchen &amp; Bassworks Nights, Andheri West, Mumbai</title>
 <script src="js/age-gate.js?v=1"></script>
+<script src="js/analytics.js?v=1" defer></script>
 <meta name="description" content="Rolling Mills Taphouse, Level 3, Fun Republic, Andheri West, Mumbai: craft beer brewed in our own Kandivali brewery, a full kitchen and Bassworks nights. Open daily, 21+.">
 <link rel="canonical" href="https://rollingmills.co/">
 <meta property="og:type" content="website">
@@ -29,6 +30,7 @@
 <link rel="stylesheet" href="css/hero.css?v=8">
 <link rel="stylesheet" href="css/mobile.css?v=18">
 <link rel="stylesheet" href="css/events.css?v=6">
+<script type="application/ld+json" id="eventSchema">{"@context": "https://schema.org", "@graph": [{"@type": "MusicEvent", "name": "DIRTY SANTA: Good Music. Bad Behaviour", "startDate": "2026-12-24T22:00:00+05:30", "endDate": "2026-12-25T01:30:00+05:30", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "Rolling Mills Taphouse", "address": {"@type": "PostalAddress", "streetAddress": "Level 3, Fun Republic, Off Veera Desai Road", "addressLocality": "Andheri West, Mumbai", "postalCode": "400053", "addressCountry": "IN"}}, "image": "https://rollingmills.co/img/g05.webp", "organizer": {"@type": "Organization", "name": "Rolling Mills Taphouse", "url": "https://rollingmills.co/"}, "typicalAgeRange": "21-", "offers": {"@type": "Offer", "url": "https://www.district.in/events/dirty-santa-good-music-bad-behaviour-christmas-eve-dec24-2026-buy-tickets", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "price": "500"}}, {"@type": "MusicEvent", "name": "sLick! presents Afem Syko B2B Noise Mafia", "startDate": "2026-12-25T21:00:00+05:30", "endDate": "2026-12-26T01:30:00+05:30", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "Rolling Mills Taphouse", "address": {"@type": "PostalAddress", "streetAddress": "Level 3, Fun Republic, Off Veera Desai Road", "addressLocality": "Andheri West, Mumbai", "postalCode": "400053", "addressCountry": "IN"}}, "image": "https://rollingmills.co/img/g10.webp", "organizer": {"@type": "Organization", "name": "Rolling Mills Taphouse", "url": "https://rollingmills.co/"}, "typicalAgeRange": "21-", "offers": {"@type": "Offer", "url": "https://www.district.in/events/slick-presents-afem-syko-b2b-noise-mafia-dec25-2026-buy-tickets", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "price": "999"}}, {"@type": "MusicEvent", "name": "Nexum ft. Dax J", "startDate": "2026-12-27T21:00:00+05:30", "endDate": "2026-12-28T01:30:00+05:30", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "Rolling Mills Taphouse", "address": {"@type": "PostalAddress", "streetAddress": "Level 3, Fun Republic, Off Veera Desai Road", "addressLocality": "Andheri West, Mumbai", "postalCode": "400053", "addressCountry": "IN"}}, "image": "https://rollingmills.co/img/long-tables.webp", "organizer": {"@type": "Organization", "name": "Rolling Mills Taphouse", "url": "https://rollingmills.co/"}, "typicalAgeRange": "21-", "offers": {"@type": "Offer", "url": "https://www.district.in/events/nexum-ft-dax-j-dec27-2026-buy-tickets", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "price": "1499"}}]}</script>
 </head>
 <body class="dk has-hero">
 
@@ -207,7 +209,7 @@
 </div>
 
 <script src="js/menu-data.js?v=201500"></script>
-<script src="js/tear-footer.js?v=live1"></script>
+<script src="js/tear-footer.js?v=live2"></script>
 <script src="js/common.js?v=live1"></script>
 <script src="js/can3d.js?v=201500"></script>
 <script src="js/nav.js?v=m1"></script>
@@ -222,8 +224,6 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, fine=matchM
 /* hide nights that have ended; countdown to the next one */
 const now=Date.now();document.querySelectorAll(".upc-row[data-end]").forEach(r=>{if(new Date(r.dataset.end)<now)r.remove();});
 const nextEv=document.querySelector(".upc-row[data-start]");
-/* event schema from the nights still listed */
-(()=>{const rows=[...document.querySelectorAll(".upc-row[data-start]")];if(!rows.length)return;const loc={"@type":"Place","name":"Rolling Mills Taphouse","address":{"@type":"PostalAddress","streetAddress":"Level 3, Fun Republic, Off Veera Desai Road","addressLocality":"Andheri West, Mumbai","postalCode":"400053","addressCountry":"IN"}};const s=document.createElement("script");s.type="application/ld+json";s.textContent=JSON.stringify({"@context":"https://schema.org","@graph":rows.map(r=>{const a=r.querySelector(".upc-btn"),pr=(r.querySelector(".upc-price")||{}).textContent||"",n=pr.replace(/[^0-9]/g,"");const e={"@type":"MusicEvent","name":r.querySelector(".upc-name").textContent,"startDate":r.dataset.start,"endDate":r.dataset.end,"eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":loc,"image":new URL(r.dataset.img||"img/og-rolling-mills.jpg",location.href).href,"organizer":{"@type":"Organization","name":"Rolling Mills Taphouse","url":"https://rollingmills.co/"},"typicalAgeRange":"21-"};if(a)e.offers={"@type":"Offer","url":a.href,"priceCurrency":"INR","availability":"https://schema.org/InStock",...(n?{"price":n}:{})};return e})});document.head.appendChild(s)})();
 const target=nextEv?new Date(nextEv.dataset.start):null,c=$("count");
 if(!nextEv){const l=document.querySelector(".upc-list");if(l)l.remove();}else if(c)c.hidden=false;
 function tickC(){let s=Math.max(0,(target-new Date())/1000|0);const d=s/86400|0;s%=86400;const h=s/3600|0;s%=3600;const m=s/60|0;s%=60;

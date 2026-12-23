@@ -191,7 +191,7 @@
 
   <div class="tpf-z tpf-foot tpf-ink">
     <span class="tpf-p" style="--i:3">© 2026 Rolling Mills Brewery LLP</span>
-    <span class="tpf-credit tpf-p" style="--i:4">Drink responsibly</span>
+    <span class="tpf-credit tpf-p" style="--i:4">Drink responsibly · <a href="#" data-cookie-settings style="color:inherit">Cookies</a></span>
     <a class="tpf-handle tpf-p" style="--i:5" href="${C.ig}" ${ext}>@rollingmillsbrewery</a>
   </div>`;
 

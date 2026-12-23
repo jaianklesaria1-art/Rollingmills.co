@@ -6,7 +6,7 @@
     let x = 0, y = 0, sx, sy, box, lim, on = false, moved = false;
     s.draggable = false;
     s.addEventListener("pointerdown", e => {
-      if (e.button) return;
+      if (e.button || matchMedia("(min-width:821px)").matches) return;   // desktop: fixed stickers, links only
       box = s.getBoundingClientRect(); lim = card.getBoundingClientRect();
       sx = e.clientX; sy = e.clientY; on = true; moved = false;
       s.setPointerCapture(e.pointerId);

@@ -46,3 +46,11 @@
 }
 /* 2026-12-22 Taphouse moments: no Instagram badge on every photo on phones (tapping a photo still opens Instagram) */
 @media(hover:none),(pointer:coarse){.pwall .pw-ig{display:none}}
+/* 2026-12-23 desktop: Beer / Food / Bass bigger, stacked one under another, fixed in place (no drag), no "&" */
+@media(min-width:821px){
+  .hs{top:auto;right:auto;left:clamp(18px,2.4vw,38px);bottom:clamp(18px,2.4vw,34px);width:auto;height:auto;display:flex;flex-direction:column;align-items:flex-start;gap:.16em;font-size:clamp(40px,min(4.2vw,8svh),68px)}
+  .hs>*{position:relative;left:auto;right:auto;top:auto;bottom:auto;translate:none;cursor:pointer;touch-action:auto}
+  .hs-food{margin-left:.35em}
+  .hs-bass{margin-left:.1em}
+  .hs>.hs-amp{display:none}
+}

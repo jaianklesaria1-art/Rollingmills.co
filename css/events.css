@@ -60,3 +60,6 @@
   .dk .upc-row .upc-price{grid-row:3;align-self:start;padding:0 0 8px 16px}
   .dk .upc-row .upc-btn{grid-row:4;justify-self:start;margin:0 0 14px 16px}
 }
+
+/* Event names: Titan One was too heavy to read. Use Anton (same as the date numbers). */
+.upc-nm,.dk .upc-row .upc-nm{font-family:var(--display);font-weight:400;letter-spacing:.015em;line-height:1.05}

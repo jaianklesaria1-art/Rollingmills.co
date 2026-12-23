@@ -144,3 +144,6 @@ li:nth-child(even)>.zb .zcan img{transform:rotate(4deg)}
 /* order buttons */
 .zord{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
 .zom{background:#CB202D;color:#fff}.swg{background:#FC8019;color:#1a0f06}
+
+/* Beer list (desktop): prices sit on the same line as the beer name and its stroke */
+@media(min-width:701px){.zb .zbt,.zb .zps{align-self:baseline}.zb .zcan{align-self:center}}

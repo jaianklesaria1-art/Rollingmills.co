@@ -22,8 +22,18 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { dataLayer.push(arguments); };
 
+  /* team devices: open any page with ?notrack=1 once and this device is never counted
+     (?notrack=0 turns it back on). Stored in localStorage, per browser. */
+  var NT = "rm-notrack";
+  try {
+    var q = new URLSearchParams(location.search).get("notrack");
+    if (q === "1") localStorage.setItem(NT, "1");
+    if (q === "0") localStorage.removeItem(NT);
+  } catch (e) {}
+  function teamDevice() { try { return localStorage.getItem(NT) === "1"; } catch (e) { return false; } }
+
   function load() {
-    if (loaded) return; loaded = true;
+    if (loaded || teamDevice()) return; loaded = true;
     var s = document.createElement("script");
     s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA;
     document.head.appendChild(s);
@@ -105,6 +115,7 @@
   }
 
   function init() {
+    if (teamDevice()) return;
     var c = getChoice();
     if (c === "granted") load();
     else if (c !== "denied") whenGateGone(show);

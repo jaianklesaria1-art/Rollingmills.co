@@ -5,7 +5,7 @@ import re, json, html
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-SITE = "https://rmtaproom.netlify.app/"  # live domain, used only for canonical / schema URLs
+SITE = "https://rollingmills.co/"  # live domain, used only for canonical / schema URLs
 MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 # planned articles from the SEO plan (06-seo-and-google/2026-12-07-seo-aeo-plan.md), shown as "coming soon", never linked
@@ -66,7 +66,11 @@ def shell(title, desc, canonical, body, schema, extra_head=""):
 <link rel="canonical" href="{SITE}{canonical}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-{extra_head}<link rel="icon" href="img/logo-red.png">
+<meta property="og:url" content="{SITE}{canonical}">
+<meta property="og:site_name" content="Rolling Mills Taphouse">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+{extra_head or '<meta property="og:type" content="website">\n<meta property="og:image" content="' + SITE + 'img/og-rolling-mills.jpg">\n'}<link rel="icon" href="img/logo-red.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Titan+One&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
@@ -150,7 +154,7 @@ for m in posts:
     </div>
   </article>"""
     schema = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Article", "headline": m["title"], "description": m["description"], "datePublished": m["date"], "image": SITE + m["image"].replace("img/story/", "assets/story/"),
+        {"@type": "Article", "headline": m["title"], "description": m["description"], "datePublished": m["date"], "image": SITE + m["image"],
          "author": {"@type": "Organization", "name": "Rolling Mills Brewery"}, "publisher": {"@type": "Organization", "name": "Rolling Mills Brewery"},
          "mainEntityOfPage": SITE + m["out"], "keywords": m.get("keyword", "")},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE},
@@ -159,7 +163,7 @@ for m in posts:
     if m["faq"]:
         schema["@graph"].append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in m["faq"]]})
     (ROOT / m["out"]).write_text(shell(f"{m['title']} | Rolling Mills Journal", m["description"], m["out"], body, schema,
-        '<meta property="og:type" content="article">\n'), encoding="utf-8")
+        '<meta property="og:type" content="article">\n<meta property="og:image" content="' + SITE + m["image"] + '">\n'), encoding="utf-8")
 
 JDESC = "Stories from Rolling Mills Brewery and Taphouse in Mumbai: how the beer is made, the copper mill it is brewed in, and what's happening at Fun Republic."
 idx = f"""

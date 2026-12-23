@@ -54,3 +54,8 @@
   .hs-bass{margin-left:.1em}
   .hs>.hs-amp{display:none}
 }
+/* 2026-12-24 desktop: each word sits at the bottom of its own panel of the 3-part film (Beer | Food | Bass) */
+@media(min-width:821px){
+  .hs{left:0;right:0;bottom:clamp(22px,3.2svh,40px);width:auto;display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;align-items:end;gap:0}
+  .hs-food,.hs-bass{margin-left:0}
+}

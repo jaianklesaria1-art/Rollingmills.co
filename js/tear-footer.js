@@ -10,7 +10,7 @@
     sheet: "#e30027", paper: "#f1e8d8", onSheet: "#ffffff", onPaper: "#e30027", pin: "#d4f06a",
     phone: "074004 88576", tel: "+917400488576",
     ig: "https://www.instagram.com/rollingmillsbrewery/", wa: "https://wa.me/917400488576",
-    maps: "https://maps.app.goo.gl/XCfV71GqauUDd4uT6", order: "https://rollingmills.dotpe.in",
+    maps: "https://maps.app.goo.gl/XCfV71GqauUDd4uT6", review: "https://g.page/r/CbqNdEfTMTx9EBE/review", order: "https://rollingmills.dotpe.in",
   };
 
   // ---------- tear math (same numbers as the original) ----------
@@ -169,7 +169,7 @@
   </nav>
   <nav class="tpf-z tpf-col tpf-h r" style="--i:7" aria-label="Talk to us">
     <h3>talk to us ${I.squiggle}</h3>
-    <ul><li><a href="${C.wa}" ${ext}>WhatsApp</a></li><li><a href="${C.ig}" ${ext}>Instagram</a></li><li><a href="${C.order}" ${ext}>Order in</a></li></ul>
+    <ul><li><a href="${C.wa}" ${ext}>WhatsApp</a></li><li><a href="${C.ig}" ${ext}>Instagram</a></li><li><a href="${C.order}" ${ext}>Order in</a></li><li><a href="${C.review}" ${ext}>Review us on Google ★</a></li></ul>
     <a class="tpf-big" href="tel:${C.tel}">call.</a>
   </nav>
 

@@ -62,7 +62,7 @@ def shell(title, desc, canonical, body, schema, extra_head=""):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <script src="js/age-gate.js?v=1"></script>
-<script src="js/analytics.js?v=2" defer></script>
+<script src="js/analytics.js?v=3" defer></script>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{SITE}{canonical}">
 <meta property="og:title" content="{esc(title)}">
@@ -105,7 +105,7 @@ def shell(title, desc, canonical, body, schema, extra_head=""):
   <a href="menu.html" style="background:var(--red);color:#fff">Menu</a>
 </div>
 <script src="js/menu-data.js?v=J"></script>
-<script src="js/tear-footer.js?v=live2"></script>
+<script src="js/tear-footer.js?v=live3"></script>
 <script src="js/common.js?v=live1"></script>
 <script src="js/nav.js?v=J"></script>
 </body>

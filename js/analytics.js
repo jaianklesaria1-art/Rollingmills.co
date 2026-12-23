@@ -3,7 +3,7 @@
    Decline = nothing loads. The choice is remembered for 180 days; any element with
    [data-cookie-settings] reopens the notice.
    Click tracking (GA4 events): book_table, buy_tickets, whatsapp_click, call_click,
-   directions_click, menu_click, instagram_click. */
+   directions_click, menu_click, instagram_click, review_click. */
 (function () {
   var GA = "G-43W104VY74", CLARITY = "zxkffos16h";
   var KEY = "rm-consent", DAYS = 180, loaded = false;
@@ -49,6 +49,7 @@
   /* ---------- click tracking ---------- */
   function classify(a) {
     var h = a.href || "";
+    if (/g\.page\/r\/|writereview/.test(h)) return "review_click";
     if (/district\.in\/events\//.test(h)) return "buy_tickets";
     if (/district\.in\//.test(h)) return "book_table";
     if (/wa\.me\/|whatsapp\.com/.test(h)) return "whatsapp_click";

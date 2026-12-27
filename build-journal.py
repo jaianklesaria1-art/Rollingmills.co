@@ -87,10 +87,10 @@ def shell(title, desc, canonical, body, schema, extra_head=""):
 <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tick"></div></div>
 <div class="wrap">
   <header class="nx nx-page">
-    <a class="nx-logo" href="index.html" aria-label="Rolling Mills, home"><img src="img/logo-white.png" alt="Rolling Mills"></a>
+    <a class="nx-logo" href="./" aria-label="Rolling Mills, home"><img src="img/logo-white.png" alt="Rolling Mills"></a>
     <span class="nx-status"><i aria-hidden="true"></i><b>Open daily</b><span>12 PM – 1:30 AM</span></span>
     <nav class="nx-links" aria-label="Main">
-      <a href="index.html#about"><span class="nx-roll" data-alt="About"><span>About</span></span></a>
+      <a href="./#about"><span class="nx-roll" data-alt="About"><span>About</span></span></a>
       <a href="menu.html"><span class="nx-roll" data-alt="Menu"><span>Menu</span></span></a>
       <a href="journal.html" aria-current="page"><span class="nx-roll" data-alt="Journal"><span>Journal</span></span></a>
     </nav>
@@ -101,13 +101,13 @@ def shell(title, desc, canonical, body, schema, extra_head=""):
 <footer class="tpf" data-tpf aria-label="Site footer"></footer>
 <div class="mbar">
   <a href="https://www.district.in/dining/mumbai/rolling-mills-taphouse-veera-desai-area" target="_blank" rel="noopener" style="background:var(--lime)">Book a table</a>
-  <a href="index.html#loud" style="background:var(--ink);color:var(--paper)">Events</a>
+  <a href="./#loud" style="background:var(--ink);color:var(--paper)">Events</a>
   <a href="menu.html" style="background:var(--red);color:#fff">Menu</a>
 </div>
 <script src="js/menu-data.js?v=J"></script>
-<script src="js/tear-footer.js?v=live3"></script>
+<script src="js/tear-footer.js?v=live4"></script>
 <script src="js/common.js?v=live1"></script>
-<script src="js/nav.js?v=J"></script>
+<script src="js/nav.js?v=J2"></script>
 </body>
 </html>
 """
@@ -136,7 +136,7 @@ for m in posts:
             f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in m["faq"]) + "</section>"
     toc = "".join(f'<li><a href="#{re.sub(r"[^a-z0-9]+", "-", h.lower()).strip("-")}">{esc(h)}</a></li>' for h in re.findall(r"^## (.+)$", m["body"], re.M))
     body = f"""
-  <nav class="jr-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="journal.html">Journal</a> / <span>Story</span></nav>
+  <nav class="jr-crumb" aria-label="Breadcrumb"><a href="./">Home</a> / <a href="journal.html">Journal</a> / <span>Story</span></nav>
   <article class="ja">
     <header class="ja-head">
       <p class="jc-meta"><span class="jc-tag">Story</span><span>{fdate(m['date'])} · {m['mins']} min read</span></p>

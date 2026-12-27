@@ -148,7 +148,7 @@
       <a class="tpf-ib" href="${C.ig}" ${ext} aria-label="Instagram" title="Instagram">${I.ig}</a>
       <a class="tpf-ib" href="${C.wa}" ${ext} aria-label="WhatsApp" title="WhatsApp">${I.chat}</a>
     </div>
-    <a class="tpf-logo tpf-h" href="index.html" aria-label="Rolling Mills, home" style="--i:1"><img src="img/logo-white.png" alt=""></a>
+    <a class="tpf-logo tpf-h" href="./" aria-label="Rolling Mills, home" style="--i:1"><img src="img/logo-white.png" alt=""></a>
     <div class="tpf-h" style="--i:2;position:relative">
       <button type="button" class="tpf-mail" aria-label="Copy phone number ${C.phone}" title="Copy number"><span>${C.phone}</span>${I.copy}</button>
       <span class="tpf-toast" role="status" aria-live="polite"></span>
@@ -164,7 +164,7 @@
 
   <nav class="tpf-z tpf-col tpf-h l" style="--i:6" aria-label="Visit">
     <h3>visit ${I.squiggle}</h3>
-    <ul><li><a href="menu.html">Menu</a></li><li><a href="index.html#loud">What's on</a></li><li><a href="index.html#about">About us</a></li><li><a href="journal.html">Journal</a></li></ul>
+    <ul><li><a href="menu.html">Menu</a></li><li><a href="./#loud">What's on</a></li><li><a href="./#about">About us</a></li><li><a href="journal.html">Journal</a></li></ul>
     <a class="tpf-big" href="https://www.district.in/dining/mumbai/rolling-mills-taphouse-veera-desai-area" target="_blank" rel="noopener">book.</a>
   </nav>
   <nav class="tpf-z tpf-col tpf-h r" style="--i:7" aria-label="Talk to us">
@@ -183,7 +183,7 @@
       <span class="tpf-eye">Beer &amp; bass taphouse</span>
       <a class="tpf-bub" href="${C.wa}" ${ext} aria-label="Say hi on WhatsApp"><span class="tpf-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>say hi</b></a>
     </div>
-    <a class="tpf-word" href="index.html" aria-label="Rolling Mills"><span>rolling mills.</span></a>
+    <a class="tpf-word" href="./" aria-label="Rolling Mills"><span>rolling mills.</span></a>
   </div>
 
   <a class="tpf-z tpf-side tpf-ink tpf-p l" style="--i:1;left:29.5%" href="${C.maps}" ${ext}><span>directions</span>${I.pinDrop}</a>

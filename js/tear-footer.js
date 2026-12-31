@@ -123,7 +123,8 @@
   const ext = 'target="_blank" rel="noopener"';
   const flapGrads = Array.from({ length: FLAPS * 2 }, (_, k) => `<linearGradient id="${u}fg${k}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${mixHex(flapBase, "#3a1c1c", .34)}"/><stop offset=".5" stop-color="${mixHex(flapBase, "#3a1c1c", .08)}"/><stop offset="1" stop-color="#ffffff"/></linearGradient>`).join("");
   const flapPaths = Array.from({ length: FLAPS * 2 }, (_, k) => `<path data-flap="${k}" fill="url(#${u}fg${k})"/>`).join("");
-  const isOpen = openNow();
+  const isNye = Date.now() >= Date.parse("2026-12-31T12:00:00+05:30") && Date.now() < Date.parse("2027-01-01T04:00:00+05:30"); // New Year's Eve 2026: open till 4 AM
+  const isOpen = isNye || (openNow());
 
   root.innerHTML = `
   <svg class="tpf-stage" aria-hidden="true"><defs>
@@ -159,7 +160,7 @@
   <span class="tpf-z tpf-flank tpf-h" style="--i:4;left:24%">Level 3 · Fun Republic</span>
   <span class="tpf-z tpf-flank tpf-h" style="--i:4;left:76%" title="Local time, Mumbai"><span class="tpf-clock">IST --<i aria-hidden="true">:</i>--</span></span>
 
-  <a class="tpf-z tpf-status tpf-h" style="--i:5" href="https://www.district.in/dining/mumbai/rolling-mills-taphouse-veera-desai-area" target="_blank" rel="noopener"><i class="tpf-live${isOpen ? "" : " off"}" aria-hidden="true"></i><span>${isOpen ? "Open now · till 1:30 AM" : "Opens at 12 PM · book ahead"}</span></a>
+  <a class="tpf-z tpf-status tpf-h" style="--i:5" href="https://www.district.in/dining/mumbai/rolling-mills-taphouse-veera-desai-area" target="_blank" rel="noopener"><i class="tpf-live${isOpen ? "" : " off"}" aria-hidden="true"></i><span>${isOpen ? (isNye ? "Open now · till 4 AM" : "Open now · till 1:30 AM") : "Opens at 12 PM · book ahead"}</span></a>
   <span class="tpf-z tpf-badge" aria-hidden="true"><span class="tpf-h" style="--i:6;display:block;width:100%;height:100%">${seal()}</span></span>
 
   <nav class="tpf-z tpf-col tpf-h l" style="--i:6" aria-label="Visit">

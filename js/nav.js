@@ -8,10 +8,10 @@
   // open now? 12 PM to 1:30 AM, Mumbai time
   function status(el) {
     const p = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Kolkata" }).format(new Date()).split(":");
-    const m = +p[0] * 60 + +p[1], open = m >= 720 || m < 90;
+    const m = +p[0] * 60 + +p[1], nye = Date.now() >= Date.parse("2026-12-31T12:00:00+05:30") && Date.now() < Date.parse("2027-01-01T04:00:00+05:30"), open = nye || m >= 720 || m < 90; // New Year's Eve 2026: open till 4 AM
     el.classList.toggle("closed", !open);
     el.querySelector("b").textContent = open ? "Open now" : "Closed now";
-    el.querySelector("span").textContent = open ? "till 1:30 AM" : "opens 12 PM";
+    el.querySelector("span").textContent = open ? (nye ? "till 4 AM" : "till 1:30 AM") : "opens 12 PM";
   }
 
   // phones: menu button + full-screen menu (native dialog, so focus and Esc just work)
